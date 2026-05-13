@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Effi Briest — Das Spiel</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <div id="game-container">
+
+    <!-- Phaser rendert hier hinein -->
+    <div id="game-canvas"></div>
+
+    <!-- ── Angst-Vignette (angst-getriebene Randabdunklung) ───────────── -->
+    <div id="vignette"></div>
+
+    <!-- ── Aufgaben-Panel (oben links) ─────────────────────────────────── -->
+    <div id="ui-quests" class="hidden">
+      <h2>Aufgaben</h2>
+      <div id="ui-quests-list"></div>
+      <div class="quest-diary-hint">[T] Tagebuch öffnen</div>
+    </div>
+
+    <!-- ── Brief-/Zeitungs-Zwischenszene ─────────────────────────────────── -->
+    <div id="ui-transition" class="hidden">
+      <div id="transition-inner"></div>
+    </div>
+
+    <!-- ── Weltübergang-Statistik ──────────────────────────────────────── -->
+    <div id="ui-worldstats" class="hidden">
+      <div id="wstat-inner">
+        <div id="wstat-header">Rückblick</div>
+        <div id="wstat-body"></div>
+        <button id="wstat-continue">Weiter →</button>
+      </div>
+    </div>
+
+    <!-- ── Fontane-Zitat-Overlay (oben mittig, auto-dismiss) ───────────── -->
+    <div id="ui-quote" class="hidden">
+      <p id="quote-text"></p>
+      <span id="quote-source"></span>
+    </div>
+
+    <!-- ── Tagebuch-Overlay (Vollbild) ─────────────────────────────────── -->
+    <div id="ui-diary" class="hidden">
+      <div id="diary-header">
+        <h1 id="diary-title">Effis Tagebuch</h1>
+        <button id="diary-close">[T] Schließen</button>
+      </div>
+      <div id="diary-content"></div>
+    </div>
+
+    <!-- ── Statusbalken-UI (oben rechts) ──────────────────────────────── -->
+    <div id="ui-status">
+      <h2>Effis Zustand</h2>
+
+      <div class="status-item">
+        <div class="status-header">
+          <span class="status-label">Angst / Instabilität</span>
+          <span id="val-angst" class="status-value">0</span>
+        </div>
+        <div class="bar-bg">
+          <div id="bar-angst" class="bar-fill bar-angst" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="status-item">
+        <div class="status-header">
+          <span class="status-label">Gesellschaftl. Ansehen</span>
+          <span id="val-ansehen" class="status-value">50</span>
+        </div>
+        <div class="bar-bg">
+          <div id="bar-ansehen" class="bar-fill bar-ansehen" style="width: 50%"></div>
+        </div>
+      </div>
+
+      <div class="status-item">
+        <div class="status-header">
+          <span class="status-label">Lebensfreude / Trost</span>
+          <span id="val-freude" class="status-value">50</span>
+        </div>
+        <div class="bar-bg">
+          <div id="bar-freude" class="bar-fill bar-freude" style="width: 50%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Inventar-Leiste (unten links, erscheint beim ersten Item) ──── -->
+    <div id="ui-inventory" class="hidden">
+      <span class="inv-label">Effis Gepäck</span>
+      <div id="ui-inventory-items"></div>
+    </div>
+
+    <!-- ── Interaktions-Hinweis (mittig unten, pulsierend) ─────────────── -->
+    <div id="ui-interaction-hint" class="hidden">
+      <span id="hint-text">[E] Sprechen</span>
+    </div>
+
+    <!-- ── Dialog-Box (unten, RPG-Stil) ───────────────────────────────── -->
+    <div id="ui-dialog" class="hidden">
+      <div id="dialog-box">
+        <div id="dialog-header">
+          <span id="dialog-speaker"></span>
+        </div>
+        <p id="dialog-text"></p>
+        <div id="dialog-choices"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

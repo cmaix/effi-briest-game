@@ -1,0 +1,11 @@
+services:
+  effi-briest-game:
+    build:
+      context:    .
+      dockerfile: Dockerfile
+    container_name: effi-briest-game
+    ports:
+      - "8080:80"   # Browser: http://localhost:8080
+    restart: unless-stopped
+    # Kein explizites "platform:" — node:20-alpine und nginx:alpine
+    # sind native Multi-Arch-Images (amd64 + arm64/Apple Silicon).

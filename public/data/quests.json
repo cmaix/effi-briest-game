@@ -1,0 +1,62 @@
+{
+  "_anleitung": "Aufgaben pro Welt definieren. 'flag' muss von einem NPC/Item via 'sets' gesetzt werden. 'flag_any' ist erfüllt wenn mindestens eine der Flags gesetzt ist.",
+
+  "quests": [
+
+    {
+      "id": "abschied_heimat",
+      "world": "hohen_cremmen",
+      "title": "Abschied von der Heimat",
+      "subtitle": "Bevor alles beginnt — nimm Abschied.",
+      "tasks": [
+        { "label": "Mit Vater sprechen",                   "flag": "spoke_vater"       },
+        { "label": "Mit Mutter sprechen",                  "flag": "spoke_mutter"      },
+        { "label": "Pastor Niemeyer aufsuchen",            "flag": "spoke_niemeyer"    },
+        { "label": "Eine Freundin verabschieden",
+          "flag_any": ["spoke_hertha", "spoke_bertha", "spoke_hulda"] },
+        { "label": "Innstettens Antrag annehmen",          "flag": "verlobt_innstetten"}
+      ]
+    },
+
+    {
+      "id": "leben_in_kessin",
+      "world": "kessin",
+      "title": "Das Leben in Kessin",
+      "subtitle": "Erkunde das Unheimliche.",
+      "tasks": [
+        { "label": "Das Bild des Chinesen untersuchen",    "flag": "examined_chinese"          },
+        { "label": "Alonzo Gieshübler kennenlernen",       "flag": "spoke_gieshuebler"         },
+        { "label": "Johanna beobachten",                   "flag": "spoke_johanna"             },
+        { "label": "Major von Crampas begegnen",           "flag": "spoke_crampas"             },
+        { "label": "Mit Innstetten über den Alltag reden", "flag": "sprach_innstetten_kessin"  },
+        { "label": "Den Schlitten untersuchen",            "flag": "examined_schlitten"        }
+      ]
+    },
+
+    {
+      "id": "kartenhausbruch",
+      "world": "berlin",
+      "title": "Das Kartenhaus bricht",
+      "subtitle": "Die Vergangenheit holt ein.",
+      "tasks": [
+        { "label": "Das Geheimfach im Schreibpult öffnen", "flag": "found_letters"       },
+        { "label": "Annie begegnen",                       "flag": "spoke_annie"         },
+        { "label": "Geheimrat Wüllersdorf aufsuchen",      "flag": "spoke_wuellerdorf"   }
+      ]
+    },
+
+    {
+      "id": "die_rueckkehr",
+      "world": "exil",
+      "title": "Die Rückkehr",
+      "subtitle": "Was bleibt, wenn alles verloren ist.",
+      "tasks": [
+        { "label": "Dr. Rummschüttel aufsuchen",           "flag": "spoke_dr_rummschuettel" },
+        { "label": "Roswitha finden",                      "flag": "spoke_roswitha"          },
+        { "label": "Roswithas Brief lesen",                "flag": "hat_trostbrief"          },
+        { "label": "Eine Kindheitserinnerung finden",      "flag": "hat_kindheitserinnerung" }
+      ]
+    }
+
+  ]
+}

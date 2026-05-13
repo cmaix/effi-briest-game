@@ -1,0 +1,1537 @@
+{
+  "version": "2.1",
+  "_anleitung": "Texte und Statuswirkungen direkt im Texteditor bearbeitbar — kein Programmierwissen nötig. Statuswerte: angst / ansehen / freude (positiv = steigt, negativ = sinkt, jeweils -100 bis +100).",
+
+  "npcs": {
+
+    "herr_von_briest": {
+      "name": "Herr von Briest",
+      "startNode": "begruessung",
+      "nodes": {
+        "begruessung": {
+          "sets": ["spoke_vater"],
+          "text": "Effi, mein Kind! Wie steht es mit dir? Du siehst heute wieder so lebhaft aus — ganz wie deine Mutter in jungen Jahren.",
+          "choices": [
+            { "text": "Ich bin glücklich hier, Vater. Das Leben in Hohen-Cremmen ist wunderbar.",
+              "effects": { "freude": 10, "angst": -5, "ansehen": 5 }, "next": "vater_freut_sich" },
+            { "text": "Manchmal fühle ich mich eingeengt, Vater. Ich weiß selbst nicht warum.",
+              "effects": { "angst": 15, "freude": -5, "ansehen": -5 }, "next": "vater_besorgt" },
+            { "text": "Ich denke viel nach in letzter Zeit, Vater. Über die Zukunft.",
+              "effects": { "angst": 8, "freude": -3 }, "next": "vater_nachdenklich" }
+          ]
+        },
+        "vater_freut_sich": {
+          "text": "Das freut mich sehr! Genieße deine Jugend — sie vergeht schnell. Und denk daran: Innstetten ist ein ehrenwerter Mann. Nicht jeder Jugend ist ein solcher Anfang beschieden.",
+          "choices": [
+            { "text": "Ja, Vater. Ich werde meine Pflicht tun.",
+              "effects": { "ansehen": 10, "freude": -5 }, "next": "vater_pflicht_annahme" },
+            { "text": "Aber Vater — wird Pflicht allein mich glücklich machen?",
+              "effects": { "angst": 10, "ansehen": -5, "freude": 5 }, "next": "vater_zu_weitlaeufig" },
+            { "text": "Vater, ich liebe euch alle so sehr. Das hier verlassen zu müssen...",
+              "effects": { "freude": 8, "angst": 8 }, "next": "vater_geruehrt" }
+          ]
+        },
+        "vater_besorgt": {
+          "text": "Eingeengt? Ein seltsames Wort für ein Mädchen in deiner Lage. Du wirst eine Baronin sein — das ist eine Ehre, keine Last. Aber ich... nun ja. Ich höre dich.",
+          "choices": [
+            { "text": "Du hast recht, Vater. Ich war töricht.",
+              "effects": { "angst": -5, "ansehen": 10, "freude": -10 }, "next": "vater_beruhigt" },
+            { "text": "Aber was ist mit meinen eigenen Wünschen, Vater?",
+              "effects": { "angst": 20, "ansehen": -15, "freude": 10 }, "next": "vater_streng" },
+            { "text": "Ich weiß es nicht. Vielleicht ist es nur Aufregung vor dem Neuen.",
+              "effects": { "angst": 5 }, "next": "vater_zu_weitlaeufig" }
+          ]
+        },
+        "vater_nachdenklich": {
+          "text": "(Er zieht an seiner Pfeife.) Über die Zukunft. Ja. (Pause.) Weißt du, Effi, ich habe mir auch manchmal gedacht... aber das sind Dinge, die zu weitläufig sind. Das sage ich immer, wenn mir etwas wichtig ist und ich nicht weiß, wie ich anfangen soll.",
+          "choices": [
+            { "text": "Was wäre denn zu weitläufig, Vater?",
+              "effects": { "freude": 5, "angst": 5 }, "next": "vater_zu_weitlaeufig" },
+            { "text": "Du machst mir Mut, Vater. Auch wenn du schweigst.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "vater_geruehrt" },
+            { "text": "Ich glaube, ich verstehe dich, Vater. Wir müssen nicht reden.",
+              "effects": { "freude": 8, "angst": -3 }, "next": "END" }
+          ]
+        },
+        "vater_zu_weitlaeufig": {
+          "text": "...(Herr von Briest schweigt eine Weile und sieht in den Garten.) Das sind Fragen, auf die ich keine rechte Antwort habe, Effi. Das ist einfach zu weitläufig. Dein Vater ist kein Philosoph.",
+          "choices": [
+            { "text": "Das macht dich zu einem guten Vater, glaube ich.",
+              "effects": { "freude": 12, "angst": -5 }, "next": "END" },
+            { "text": "(schweigen und den Garten betrachten)",
+              "effects": { "angst": 3 }, "next": "END" },
+            { "text": "Vielleicht ist es wirklich zu weitläufig. Für uns beide.",
+              "effects": { "angst": 8, "freude": -5 }, "next": "END" }
+          ]
+        },
+        "vater_pflicht_annahme": {
+          "text": "(Er nickt zufrieden und klopft die Pfeife aus.) Das ist meine Effi. Vernünftig und tapfer. Innstetten wird einen guten Stand haben mit dir.",
+          "choices": [
+            { "text": "Ich hoffe, er weiß das zu schätzen.",
+              "effects": { "ansehen": 5, "angst": 5 }, "next": "END" },
+            { "text": "Ich wünschte, Pflicht und Glück wären dasselbe.",
+              "effects": { "angst": 8, "freude": -8 }, "next": "vater_zu_weitlaeufig" },
+            { "text": "(lächeln und schweigen — es reicht für heute)",
+              "effects": { "ansehen": 5 }, "next": "END" }
+          ]
+        },
+        "vater_geruehrt": {
+          "text": "(Er räuspert sich.) Nun, nun. Du wirst uns ja besuchen. Und wir kommen nach Kessin. Das Leben schreibt seine eigenen Wege, Effi. Ich... ich werde dich vermissen, mein Kind.",
+          "choices": [
+            { "text": "Ich dich auch, Vater. Von ganzem Herzen.",
+              "effects": { "freude": 15, "angst": -8 }, "next": "END" },
+            { "text": "Versprich mir, dass ihr kommt. Bald.",
+              "effects": { "freude": 10, "angst": 5 }, "next": "END" },
+            { "text": "(Ihm kurz die Hand drücken — Worte versagen)",
+              "effects": { "freude": 12, "angst": -5 }, "next": "END" }
+          ]
+        },
+        "vater_beruhigt": {
+          "text": "(Er lächelt erleichtert.) Gut. Siehst du? So ist es recht. Du weißt, wie deine Mutter und ich dir alles Gute wünschen.",
+          "choices": [
+            { "text": "Ja, Vater. Ich weiß es.",
+              "effects": { "ansehen": 5, "freude": 5 }, "next": "END" },
+            { "text": "Und ich wünsche mir, eurem Wunsch gerecht zu werden.",
+              "effects": { "ansehen": 10, "freude": -5 }, "next": "END" },
+            { "text": "(nickend — aber innerlich anders als äußerlich)",
+              "effects": { "angst": 5, "ansehen": 5 }, "next": "END" }
+          ]
+        },
+        "vater_streng": {
+          "text": "Deine eigenen Wünsche?! (Er klopft mit dem Finger auf den Tisch.) Wir alle haben Pflichten, Effi. Ich auch. Deine Mutter auch. Sei vernünftig.",
+          "choices": [
+            { "text": "Ja... Verzeihung, Vater.",
+              "effects": { "angst": 5, "ansehen": 5, "freude": -15 }, "next": "END" },
+            { "text": "Ich bin vernünftig. Das ist das Problem.",
+              "effects": { "angst": 15, "ansehen": -10, "freude": 5 }, "next": "vater_zu_weitlaeufig" },
+            { "text": "(schweigen und den Blick senken)",
+              "effects": { "angst": 10, "freude": -10 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "luise_von_briest": {
+      "name": "Frau von Briest",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_mutter"],
+          "text": "Effi, ich hoffe du hast dir die Sache mit Innstetten gut überlegt. Nicht jede Frau bekommt eine solche Chance. Er ist ein Mann mit Zukunft — und Zukunft ist keine Kleinigkeit.",
+          "choices": [
+            { "text": "Ich habe überlegt, Mutter. Ich werde ja sagen.",
+              "effects": { "ansehen": 15, "freude": -10, "angst": 5 }, "next": "mutter_zufrieden" },
+            { "text": "Aber Mutter — ich kenne ihn doch kaum. Ist das nicht zu schnell?",
+              "effects": { "angst": 15, "ansehen": -10, "freude": 5 }, "next": "mutter_klar" },
+            { "text": "Was war dein erster Gedanke, Mutter, als du Vater kennengelernt hast?",
+              "effects": { "freude": 5, "angst": 5 }, "next": "mutter_erinnerung" }
+          ]
+        },
+        "mutter_zufrieden": {
+          "text": "Gut. Das ist die vernünftige Entscheidung. Gesellschaftliche Stellung ist kein Luxus, Effi — sie ist Schutz. Vergiss das nicht.",
+          "choices": [
+            { "text": "Ich werde es nicht vergessen.",
+              "effects": { "ansehen": 5, "freude": -5 }, "next": "END" },
+            { "text": "Und wenn Schutz sich wie ein Käfig anfühlt?",
+              "effects": { "angst": 15, "ansehen": -10, "freude": 5 }, "next": "mutter_mahnend" },
+            { "text": "Bist du glücklich geworden, Mutter? Mit Vater?",
+              "effects": { "freude": 8, "angst": 5 }, "next": "mutter_erinnerung" }
+          ]
+        },
+        "mutter_klar": {
+          "text": "Zu schnell? (Sie lächelt kühl.) Dein Vater und ich haben auch schnell entschieden. Die Zeit im Rückblick zeigt, dass das richtig war. Oder willst du Jungfer bleiben?",
+          "choices": [
+            { "text": "Nein, Mutter. Du hast recht.",
+              "effects": { "angst": 10, "ansehen": 5, "freude": -15 }, "next": "END" },
+            { "text": "Ich will einfach glücklich sein, Mutter.",
+              "effects": { "angst": 20, "ansehen": -10, "freude": 5 }, "next": "mutter_mahnend" },
+            { "text": "Vielleicht ist schnell manchmal besser als gar nicht.",
+              "effects": { "angst": 5, "ansehen": 5 }, "next": "mutter_zufrieden" }
+          ]
+        },
+        "mutter_mahnend": {
+          "text": "Glück. (Sie hält inne.) Das Glück, Effi, ist kein Dauergast. Aber Ansehen und Ordnung — die bleiben. Handle entsprechend. Das ist mein letztes Wort dazu.",
+          "choices": [
+            { "text": "[Schweigen und weggehen]",
+              "effects": { "angst": 10, "freude": -10 }, "next": "END" },
+            { "text": "Ich höre dich, Mutter. Auch wenn es mir schwerfällt.",
+              "effects": { "angst": 5, "ansehen": 5, "freude": -5 }, "next": "END" },
+            { "text": "Hast du dir das immer gesagt? Auch wenn es wehtat?",
+              "effects": { "angst": 8, "freude": 5, "ansehen": -5 }, "next": "mutter_stille" }
+          ]
+        },
+        "mutter_erinnerung": {
+          "text": "(Eine kurze Stille. Frau von Briest blickt aus dem Fenster.) Ich... nun ja. Ich dachte, er sei seriös. Das war er. (Pause.) Es gibt Schlimmeres, Effi.",
+          "choices": [
+            { "text": "Und mehr als Seriosität? Hast du das je gewollt?",
+              "effects": { "freude": 5, "angst": 10 }, "next": "mutter_stille" },
+            { "text": "Ich verstehe dich, Mutter.",
+              "effects": { "freude": 8, "angst": -5 }, "next": "END" },
+            { "text": "Das gibt mir... nicht ganz die Antwort, die ich suchte.",
+              "effects": { "angst": 10, "freude": -5 }, "next": "mutter_mahnend" }
+          ]
+        },
+        "mutter_stille": {
+          "text": "(Sie sieht Effi lange an, dann wendet sie sich wieder ihrer Handarbeit zu.) Es gibt Fragen, Effi, die man besser nicht stellt. Nicht weil die Antwort fehlt — sondern weil sie zu schwer wiegt.",
+          "choices": [
+            { "text": "(ruhig weggehen und darüber nachdenken)",
+              "effects": { "angst": 12, "freude": -8 }, "next": "END" },
+            { "text": "Das ist die ehrlichste Antwort, die du mir je gegeben hast.",
+              "effects": { "freude": 5, "angst": 8 }, "next": "END" },
+            { "text": "[Schweigen — manche Wahrheiten sprechen die Mütter nur durch ihr Schweigen]",
+              "effects": { "angst": 10 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "pastor_niemeyer": {
+      "name": "Pastor Niemeyer",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_niemeyer"],
+          "text": "Effi, mein Kind. Du wirst bald das Haus deiner Eltern verlassen. Die Welt ist weiter und rauer als dieser Garten. Hast du Frieden mit dieser Entscheidung?",
+          "choices": [
+            { "text": "Ich glaube schon, Pastor Niemeyer. Die Pflicht gibt einem doch Halt.",
+              "effects": { "ansehen": 10, "angst": -5 }, "next": "niemeyer_pflicht" },
+            { "text": "Nicht wirklich. Mir ist bange, Herr Niemeyer.",
+              "effects": { "angst": 10, "freude": 5 }, "next": "niemeyer_trost" },
+            { "text": "Ich weiß es ehrlich gesagt nicht, Herr Niemeyer. Darf man das zugeben?",
+              "effects": { "angst": 8, "freude": 8 }, "next": "niemeyer_ehrlich" }
+          ]
+        },
+        "niemeyer_pflicht": {
+          "text": "Das Pflichtbewusstsein adelt. Aber vergiss nicht: Gott hat den Menschen auch Empfindungen gegeben. Es ist keine Sünde, diese zu achten — es ist eine Sünde, sie zu übergehen.",
+          "choices": [
+            { "text": "Das gibt mir Mut. Ich danke Ihnen.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" },
+            { "text": "Was, wenn Pflicht und Empfindung in entgegengesetzte Richtungen zeigen?",
+              "effects": { "angst": 12, "freude": 5 }, "next": "niemeyer_zwiespalt" },
+            { "text": "Ich werde das im Gedächtnis behalten, Herr Niemeyer.",
+              "effects": { "ansehen": 5, "freude": 5 }, "next": "END" }
+          ]
+        },
+        "niemeyer_trost": {
+          "text": "Bange sein ist menschlich. Denk daran: Auch die schwersten Wege haben eine Wegbiegung, nach der das Licht wieder sichtbar wird. Ich bete für dich, Effi.",
+          "choices": [
+            { "text": "Danke, Herr Niemeyer. Das tut gut.",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" },
+            { "text": "Was, wenn das Licht nie wiederkommt?",
+              "effects": { "angst": 15, "freude": -5 }, "next": "niemeyer_ernst" },
+            { "text": "Manchmal hilft es zu wissen, dass jemand für einen betet.",
+              "effects": { "freude": 8, "angst": -5 }, "next": "niemeyer_segen" }
+          ]
+        },
+        "niemeyer_ehrlich": {
+          "text": "(Er lächelt warm.) Nicht nur darf man es — man sollte es. Die Ehrlichkeit des Zweifels ist gottgefälliger als die Bequemlichkeit der falschen Gewissheit. Du bist klüger als du denkst, Kind.",
+          "choices": [
+            { "text": "Das tröstet mich sehr, Herr Niemeyer.",
+              "effects": { "freude": 12, "angst": -10 }, "next": "END" },
+            { "text": "Aber Klugheit hilft nicht immer gegen die Angst.",
+              "effects": { "angst": 10, "freude": 5 }, "next": "niemeyer_trost" },
+            { "text": "Ich wünschte, die anderen dächten auch so.",
+              "effects": { "angst": 8, "freude": 5, "ansehen": -5 }, "next": "niemeyer_zwiespalt" }
+          ]
+        },
+        "niemeyer_zwiespalt": {
+          "text": "Wenn Pflicht und Empfindung auseinanderfallen... (Er faltet die Hände.) ...dann ist das die schwerste Prüfung, die dem Menschen gestellt wird. Es gibt keinen leichten Ausweg, Effi. Aber es gibt Wege, die würdiger sind als andere.",
+          "choices": [
+            { "text": "Wie erkennt man den würdigsten Weg?",
+              "effects": { "angst": 5, "freude": 5 }, "next": "niemeyer_rat" },
+            { "text": "Das klingt, als ob Sie mir sagen wollen: füge dich.",
+              "effects": { "angst": 12, "ansehen": -5, "freude": 5 }, "next": "niemeyer_ernst" },
+            { "text": "[Schweigend darüber nachdenken]",
+              "effects": { "angst": 8 }, "next": "END" }
+          ]
+        },
+        "niemeyer_rat": {
+          "text": "Indem man auf das hört, was nach einer Entscheidung noch ruhig schlafen lässt. Das Gewissen, Effi — es ist lauter als die Gesellschaft und stiller als das Herz. Achte darauf.",
+          "choices": [
+            { "text": "Ich werde es versuchen, Herr Niemeyer.",
+              "effects": { "freude": 10, "angst": -8 }, "next": "END" },
+            { "text": "Und wenn das Gewissen auch schweigt?",
+              "effects": { "angst": 12, "freude": -5 }, "next": "niemeyer_ernst" },
+            { "text": "Danke. Sie haben mir mehr gegeben als eine Antwort.",
+              "effects": { "freude": 12, "angst": -10 }, "next": "END" }
+          ]
+        },
+        "niemeyer_ernst": {
+          "text": "...(Er schweigt lange und sieht in den Garten.) Dann, mein Kind... muss man lernen, im Dunkeln zu gehen. Aber das, so hoffe ich sehr, wird dir erspart bleiben.",
+          "choices": [
+            { "text": "[Bedrückt weggehen]",
+              "effects": { "angst": 8 }, "next": "END" },
+            { "text": "Ich habe das Gefühl, es wird mir nicht erspart bleiben.",
+              "effects": { "angst": 15, "freude": -10 }, "next": "END" },
+            { "text": "Können Sie für mich beten, Herr Niemeyer? Ganz besonders?",
+              "effects": { "freude": 8, "angst": -5 }, "next": "niemeyer_segen" }
+          ]
+        },
+        "niemeyer_segen": {
+          "text": "(Er legt ihr kurz die Hand auf den Kopf.) Das tue ich jeden Abend schon. Geh in Frieden, Effi. Und vergiss nie, wo du hergekommen bist.",
+          "choices": [
+            { "text": "Das werde ich nie vergessen.",
+              "effects": { "freude": 15, "angst": -10 }, "next": "END" },
+            { "text": "(mit Tränen in den Augen weggehen)",
+              "effects": { "freude": 8, "angst": -5 }, "next": "END" },
+            { "text": "Hohen-Cremmen... ja. Das ist das Einzige, was immer bleibt.",
+              "effects": { "freude": 10, "angst": 5 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "hertha": {
+      "name": "Hertha",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_hertha"],
+          "text": "Effi! Wir haben auf dich gewartet! Komm, wir spielen Schaukel! Du machst doch mit, oder? Bertha und Hulda sind schon da!",
+          "choices": [
+            { "text": "Natürlich! Ich komme sofort!",
+              "effects": { "freude": 15, "angst": -10 }, "next": "hertha_schaukel" },
+            { "text": "Ich weiß nicht... mir ist heute nicht danach.",
+              "effects": { "freude": -5, "angst": 5 }, "next": "hertha_fragt" },
+            { "text": "Schaukel! Ja — ich will heute fliegen!",
+              "effects": { "freude": 20, "angst": -15 }, "next": "hertha_begeistert" }
+          ]
+        },
+        "hertha_schaukel": {
+          "text": "Hurra! Weißt du noch, wie wir früher vom höchsten Punkt gesprungen sind? Jetzt springt eine zukünftige Baronin! (Sie lacht herzlich.)",
+          "choices": [
+            { "text": "Ja! Und heute spring ich nochmal — höher als je zuvor!",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" },
+            { "text": "Eine Baronin darf das doch gar nicht mehr...",
+              "effects": { "freude": -5, "angst": 5 }, "next": "hertha_baronin" },
+            { "text": "(lachen) Dann lass uns zum letzten Mal so tun, als wären wir noch Kinder!",
+              "effects": { "freude": 15, "angst": -8 }, "next": "END" }
+          ]
+        },
+        "hertha_fragt": {
+          "text": "Nicht danach? Effi, du wirst doch nicht schon so... gesetzt? Das kommt von dem Innstetten-Gedanken! Vergiss das mal kurz und spring mit uns!",
+          "choices": [
+            { "text": "(lachen) Du hast recht! Auf geht's!",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" },
+            { "text": "Nein, ich bleibe lieber hier und schaue euch zu.",
+              "effects": { "freude": -8, "angst": 5 }, "next": "END" },
+            { "text": "Gesetzt... vielleicht. Aber noch nicht ganz verloren.",
+              "effects": { "freude": 8, "angst": 3 }, "next": "hertha_schaukel" }
+          ]
+        },
+        "hertha_begeistert": {
+          "text": "(Sie nimmt Effis Hand.) Fliegen! Das ist das richtige Wort! Ich finde, alle sollten jeden Tag kurz fliegen — sonst vergisst man, wie es geht!",
+          "choices": [
+            { "text": "Stimmt. Danach bin ich oft ein bisschen trauriger, aber auch freier.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" },
+            { "text": "Du bist die Weiseste von uns allen, Hertha!",
+              "effects": { "freude": 15, "angst": -10 }, "next": "END" },
+            { "text": "Dann lasst uns fliegen — solange wir noch können!",
+              "effects": { "freude": 18, "angst": -12 }, "next": "END" }
+          ]
+        },
+        "hertha_baronin": {
+          "text": "(Hertha macht eine wegwerfende Handbewegung.) Baronin! Als ob das bedeuten würde, dass man nicht mehr springen darf! Wenn du das glaubst, heirate ihn nicht, Effi!",
+          "choices": [
+            { "text": "(lachen) Dann springe ich eben als Baronin!",
+              "effects": { "freude": 15, "angst": -10 }, "next": "END" },
+            { "text": "So einfach ist das leider nicht, Hertha.",
+              "effects": { "freude": -5, "angst": 8 }, "next": "END" },
+            { "text": "Du hast leicht reden. Aber du gibst mir Mut.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "bertha": {
+      "name": "Bertha",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_bertha"],
+          "text": "Effi, ist es wahr? Du wirst Baronin von Innstetten? Ich dachte, er war doch früher mal hinter deiner Mutter her! Das ist doch irgendwie... na ja. Merkwürdig!",
+          "choices": [
+            { "text": "Bertha! So spricht man nicht!",
+              "effects": { "ansehen": 5, "freude": -5 }, "next": "bertha_entschuldigt" },
+            { "text": "(leise lachen) Ja, das ist tatsächlich etwas... merkwürdig.",
+              "effects": { "freude": 8, "angst": 5 }, "next": "bertha_laecht" },
+            { "text": "Ich finde es gar nicht merkwürdig. Ich finde es... kompliziert.",
+              "effects": { "angst": 10, "freude": -3 }, "next": "bertha_nachdenklich" }
+          ]
+        },
+        "bertha_entschuldigt": {
+          "text": "Verzeihung! Ich meine ja nur — du wirst uns fehlen! Das ist alles. Wir werden dich vermissen, Effi. Sehr sogar.",
+          "choices": [
+            { "text": "Ich euch auch, Bertha. Sehr.",
+              "effects": { "freude": 5, "angst": 5 }, "next": "END" },
+            { "text": "Ihr könnt mich doch besuchen kommen! Kessin soll nicht schlecht sein.",
+              "effects": { "freude": 10, "angst": -3 }, "next": "END" },
+            { "text": "Das ist das Schwerste an allem, weißt du.",
+              "effects": { "freude": -5, "angst": 8 }, "next": "END" }
+          ]
+        },
+        "bertha_laecht": {
+          "text": "(kichert) Na ja, so ist das Leben! Schicksalswege und so. Hauptsache, er ist nett zu dir. Ist er nett, Effi?",
+          "choices": [
+            { "text": "Ich glaube schon. Er ist... korrekt.",
+              "effects": { "angst": 8, "freude": -5 }, "next": "END" },
+            { "text": "Das werde ich herausfinden müssen.",
+              "effects": { "angst": 12 }, "next": "END" },
+            { "text": "Nett ist vielleicht nicht das erste Wort, das mir einfällt.",
+              "effects": { "angst": 10, "freude": -5 }, "next": "bertha_nachdenklich" }
+          ]
+        },
+        "bertha_nachdenklich": {
+          "text": "(Sie sieht Effi ernst an, was ihr nicht recht steht.) Effi... bist du sicher? Wirklich sicher? Du musst mir das nicht sagen, wenn du nicht willst. Aber ich frage.",
+          "choices": [
+            { "text": "Ich bin so sicher, wie man es sein kann.",
+              "effects": { "angst": 8, "ansehen": 5 }, "next": "END" },
+            { "text": "Nein. Ich bin nicht sicher. Aber ich tue es trotzdem.",
+              "effects": { "angst": 15, "freude": -5 }, "next": "END" },
+            { "text": "Danke, dass du fragst, Bertha. Das bedeutet mir viel.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "hulda": {
+      "name": "Hulda",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_hulda"],
+          "text": "Eine Baronin! Effi, du wirst ein großes Haus führen, Bälle geben, in der Gesellschaft glänzen! Das klingt wundervoll! Ich beneide dich fast.",
+          "choices": [
+            { "text": "Ja, ich hoffe, es wird schön.",
+              "effects": { "ansehen": 10, "freude": 5 }, "next": "hulda_traum" },
+            { "text": "Ich mache mir eher Sorgen als Träume, Hulda.",
+              "effects": { "angst": 10, "freude": -5 }, "next": "hulda_ueberrascht" },
+            { "text": "Bälle und Gesellschaft... ich weiß noch nicht, ob das meins ist.",
+              "effects": { "angst": 5, "freude": -3 }, "next": "hulda_zwei_welten" }
+          ]
+        },
+        "hulda_traum": {
+          "text": "Natürlich wird es schön! Schreib mir aus Kessin! Ich will alles wissen — die Bälle, die Kleider, die Gesellschaft! Jeden Brief!",
+          "choices": [
+            { "text": "Ich verspreche es.",
+              "effects": { "freude": 8 }, "next": "END" },
+            { "text": "Ich schreibe. Obwohl ich nicht weiß, ob es so viel Glanzvolles geben wird.",
+              "effects": { "freude": 3, "angst": 5 }, "next": "END" },
+            { "text": "Und du schreibst mir auch! Alles aus Hohen-Cremmen. Jeden Tratsch!",
+              "effects": { "freude": 12, "angst": -5 }, "next": "END" }
+          ]
+        },
+        "hulda_ueberrascht": {
+          "text": "Sorgen? Warum denn? Du bist jung, hübsch, und heiratest gut. Was sollte da schiefgehen?",
+          "choices": [
+            { "text": "Du hast recht. Ich bin zu ängstlich.",
+              "effects": { "angst": -5, "ansehen": 5 }, "next": "END" },
+            { "text": "Manchmal weiß man das erst hinterher.",
+              "effects": { "angst": 8, "freude": -5 }, "next": "END" },
+            { "text": "So vieles, Hulda. Aber ich will nicht daran denken.",
+              "effects": { "angst": 10, "freude": 5 }, "next": "END" }
+          ]
+        },
+        "hulda_zwei_welten": {
+          "text": "(Sie blinzelt.) Nicht deins? Effi, das ist doch... Gesellschaft ist doch das Schönste! Was wäre denn deins?",
+          "choices": [
+            { "text": "Die Schaukel. Der Garten. Ihr alle. Das hier.",
+              "effects": { "freude": 12, "angst": 5 }, "next": "END" },
+            { "text": "Ich weiß es noch nicht. Das ist vielleicht das Problem.",
+              "effects": { "angst": 10, "freude": -3 }, "next": "END" },
+            { "text": "Lass es mich rausfinden — in Kessin.",
+              "effects": { "freude": 5, "angst": 5 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "baron_innstetten": {
+      "name": "Baron von Innstetten",
+      "startNode": "erste_begegnung",
+      "startNodeAfter": [
+        { "requires": ["arrived_kessin"], "node": "kessin_alltag" }
+      ],
+      "nodes": {
+        "erste_begegnung": {
+          "quote": { "text": "Er war ein Mann von Grundsätzen. Grundsätze sind schön — sie sind nur selten warm.", "source": "nach Effi Briest, Kap. III" },
+          "text": "Mein Fräulein Briest. Es freut mich außerordentlich, Sie wohlauf zu sehen. Ich hoffe, Ihre Eltern haben Sie auf das Leben in Kessin vorbereitet. Es ist... anders als Hohen-Cremmen.",
+          "sets": ["verlobt_innstetten"],
+          "choices": [
+            { "text": "Ich freue mich auf das neue Leben, Herr Baron.",
+              "effects": { "ansehen": 15, "angst": 5, "freude": -5 }, "next": "innstetten_zufrieden" },
+            { "text": "Ich kenne Kessin nicht... Wird es dort sehr einsam sein?",
+              "effects": { "angst": 20, "freude": -10, "ansehen": -5 }, "next": "innstetten_kalt" },
+            { "text": "Was erwartet ein Mann wie Sie von seiner Ehefrau, Herr Baron?",
+              "effects": { "angst": 10 }, "next": "innstetten_pflichtbegriff" }
+          ]
+        },
+        "innstetten_zufrieden": {
+          "text": "Vortrefflich. Eine Frau, die ihre Pflicht kennt, ist die größte Tugend. Gesellschaftliche Repräsentation — das wird Ihre Aufgabe in Kessin sein. Ich erwarte viel, aber ich verlange nur das Angemessene.",
+          "choices": [
+            { "text": "Ich werde Sie nicht enttäuschen.",
+              "effects": { "ansehen": 10, "angst": 5, "freude": -10 }, "next": "END" },
+            { "text": "Was gilt als angemessen in Ihren Augen, Herr Baron?",
+              "effects": { "angst": 8, "freude": -5 }, "next": "innstetten_pflichtbegriff" },
+            { "text": "Das Wort 'Repräsentation' klingt sehr... kalt.",
+              "effects": { "angst": 15, "ansehen": -10, "freude": 5 }, "next": "innstetten_kalt" }
+          ]
+        },
+        "innstetten_kalt": {
+          "text": "Einsamkeit? Das ist kein produktiver Gedanke. Eine Frau in Ihrer Position findet Erfüllung in Haushalt, Gesellschaft und der Pflicht gegenüber ihrem Gatten. Das genügt vollkommen.",
+          "choices": [
+            { "text": "Natürlich... Sie haben recht.",
+              "effects": { "angst": 15, "ansehen": 5, "freude": -15 }, "next": "END" },
+            { "text": "Haben Sie selbst nie Einsamkeit gespürt, Herr Baron?",
+              "effects": { "angst": 20, "ansehen": -10, "freude": 5 }, "next": "innstetten_unverstaendnis" },
+            { "text": "Ich werde es versuchen, so zu sehen.",
+              "effects": { "angst": 8, "ansehen": 5, "freude": -8 }, "next": "END" }
+          ]
+        },
+        "innstetten_pflichtbegriff": {
+          "text": "Von seiner Ehefrau? Tugend, Haltung, Ordnung. Sie soll dem Hause Ehre machen und die gesellschaftliche Stellung wahren. Das ist alles — und das ist nicht wenig.",
+          "choices": [
+            { "text": "Und wenn sie dabei unglücklich wird?",
+              "effects": { "angst": 25, "ansehen": -10, "freude": 5 }, "next": "innstetten_unverstaendnis" },
+            { "text": "Das leuchtet mir ein, Herr Baron.",
+              "effects": { "ansehen": 10, "freude": -15 }, "next": "END" },
+            { "text": "Darf ich fragen: Was wünschen Sie sich selbst vom Eheleben?",
+              "effects": { "angst": 12, "freude": 5, "ansehen": -5 }, "next": "innstetten_seltsam" }
+          ]
+        },
+        "innstetten_unverstaendnis": {
+          "text": "(kühles Erstaunen) Unglücklich? Das Unglück entsteht stets aus dem Verkennen der eigenen Pflichten. Wer seine Rolle kennt und ausfüllt, hat keinen Grund zur Unzufriedenheit. Das sollten Sie bedenken, Effi.",
+          "choices": [
+            { "text": "[Beklommen weggehen]",
+              "effects": { "angst": 10, "freude": -10 }, "next": "END" },
+            { "text": "Ich werde Ihre Worte bedenken.",
+              "effects": { "angst": 8, "ansehen": 5, "freude": -10 }, "next": "END" },
+            { "text": "(schweigen — dieser Mann versteht mich nicht und wird es nie)",
+              "effects": { "angst": 15, "freude": -15 }, "next": "END" }
+          ]
+        },
+        "innstetten_seltsam": {
+          "text": "(Er pausiert kurz, als sei die Frage seltsam.) Ich wünsche mir... Ordnung. Verlässlichkeit. Eine Frau, der ich vertrauen kann. Das ist keine geringe Erwartung.",
+          "choices": [
+            { "text": "Das kann ich Ihnen geben, Herr Baron.",
+              "effects": { "ansehen": 10, "freude": -5 }, "next": "END" },
+            { "text": "Und Zuneigung? Wünschen Sie das auch?",
+              "effects": { "angst": 12, "freude": 5, "ansehen": -5 }, "next": "innstetten_kalt" },
+            { "text": "Verlässlichkeit... (leise) Ja. Das wünsche ich mir auch.",
+              "effects": { "angst": 5, "ansehen": 5 }, "next": "END" }
+          ]
+        },
+        "kessin_alltag": {
+          "text": "(Innstetten blickt kaum von seinen Akten auf.) Effi. Gibt es etwas? Ich habe heute noch Schreibarbeit für das Ministerium. Die Sitzung war lang.",
+          "sets": ["sprach_innstetten_kessin"],
+          "choices": [
+            { "text": "Nein, nichts. Entschuldige die Störung.",
+              "effects": { "angst": 8, "freude": -8 }, "next": "END" },
+            { "text": "Ich fühle mich so allein hier, Geert.",
+              "effects": { "angst": 15, "freude": 5, "ansehen": -10 }, "next": "innstetten_keine_zeit" },
+            { "text": "Ich wollte nur fragen... ob du heute Abend Zeit hast. Für mich.",
+              "effects": { "angst": 10, "freude": -5 }, "next": "innstetten_beschaeftigt" }
+          ]
+        },
+        "innstetten_keine_zeit": {
+          "text": "Allein? Du hast Rollo, du hast Johanna, du hast die Gesellschaft des Ortes, Gieshübler. Was willst du mehr? (Er wendet sich wieder den Akten zu.)",
+          "choices": [
+            { "text": "[Wortlos gehen]",
+              "effects": { "angst": 12, "freude": -12 }, "next": "END" },
+            { "text": "Dich, Geert. Das ist alles, was mir fehlt.",
+              "effects": { "angst": 20, "freude": -15, "ansehen": -5 }, "next": "END" },
+            { "text": "(eine Weile stehen bleiben, dann leise weggehen)",
+              "effects": { "angst": 10, "freude": -10 }, "next": "END" }
+          ]
+        },
+        "innstetten_beschaeftigt": {
+          "text": "(Er sieht kurz auf.) Heute Abend. (Pause.) Möglicherweise. Die Arbeit muss erst fertig sein. Du weißt, wie das ist.",
+          "choices": [
+            { "text": "Natürlich. (lächeln und weggehen)",
+              "effects": { "angst": 5, "freude": -8 }, "next": "END" },
+            { "text": "(leise) Nein, Geert. Ich weiß es nicht mehr.",
+              "effects": { "angst": 18, "freude": -12, "ansehen": -5 }, "next": "END" },
+            { "text": "Ich warte auf dich.",
+              "effects": { "angst": 8, "freude": -5 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "major_von_crampas": {
+      "name": "Major von Crampas",
+      "startNode": "erste_begegnung",
+      "startNodeAfter": [
+        { "requires": ["spoke_crampas_danger"], "node": "crampas_vertraut" },
+        { "requires": ["spoke_crampas"],        "node": "crampas_wiedersehen" }
+      ],
+      "startNodeIfStatus": [
+        { "stat": "angst", "min": 70, "node": "crampas_spuert_angst" }
+      ],
+      "nodes": {
+        "erste_begegnung": {
+          "text": "(Er verbeugt sich mit einem Lächeln, das etwas zu wissend ist.) Baronin von Innstetten! Wie schön, dass Kessin endlich wieder Farbe bekommt. Unser lieber Innstetten ist ein prächtiger Mann — aber kein Gesellschafter.",
+          "sets": ["spoke_crampas"],
+          "choices": [
+            { "text": "Sie sprechen sehr frei über meinen Mann, Major.",
+              "effects": { "angst": 10, "ansehen": 5 }, "next": "crampas_charmant" },
+            { "text": "(lächeln) Nein, das stimmt wohl — er ist eher... ernst.",
+              "effects": { "freude": 10, "angst": 5, "ansehen": -5 }, "next": "crampas_naeher" },
+            { "text": "Farbe... ein merkwürdiges Wort für eine neue Bekannte.",
+              "effects": { "angst": 8, "freude": 5 }, "next": "crampas_wortwahl" }
+          ]
+        },
+        "crampas_charmant": {
+          "text": "Frei? Vielleicht. Aber aufrichtig. Ich sage die Wahrheit, wo andere höflich schweigen. Das ist in Kessin eine seltene Tugend — wie Sie noch merken werden, Baronin.",
+          "choices": [
+            { "text": "Ich werde Ihr Urteil im Gedächtnis behalten.",
+              "effects": { "freude": 5, "angst": 10 }, "next": "END" },
+            { "text": "Was meinen Sie damit — wie ich noch merken werde?",
+              "effects": { "freude": 10, "angst": 15, "ansehen": -5 }, "next": "crampas_warnung" },
+            { "text": "Aufrichtigkeit kann auch gefährlich sein, Major.",
+              "effects": { "angst": 12, "ansehen": 5 }, "next": "crampas_lacht" }
+          ]
+        },
+        "crampas_naeher": {
+          "text": "(Er tritt einen Schritt näher.) Ernst. Das ist ein mildes Wort, Baronin. Innstetten ist... konsequent. Ich dagegen bin einfach nur ein Mensch, der den Moment liebt.",
+          "choices": [
+            { "text": "(abrupt den Schritt zurücktreten) Ich muss jetzt gehen, Major.",
+              "effects": { "ansehen": 5, "angst": 10, "freude": -5 }, "next": "END" },
+            { "text": "(leise) Den Moment lieben — das ist eine schöne Fähigkeit.",
+              "effects": { "freude": 15, "angst": 20, "ansehen": -15 }, "next": "crampas_gefaehrlich" },
+            { "text": "Konsequent. Ja. Das trifft es gut.",
+              "effects": { "angst": 8, "freude": -5 }, "next": "crampas_charmant" }
+          ]
+        },
+        "crampas_wortwahl": {
+          "text": "(Er lächelt, ohne verlegen zu werden.) Farbe, Licht, Lebendigkeit — nenne man es, wie man will. Kessin ist grau, Baronin. Sie nicht. Das ist keine Schmeichelei, das ist eine Beobachtung.",
+          "choices": [
+            { "text": "Ich nehme es als solche — nicht mehr.",
+              "effects": { "ansehen": 5, "angst": 5 }, "next": "END" },
+            { "text": "(leise lachen) Sie sind... ungewöhnlich, Major Crampas.",
+              "effects": { "freude": 10, "angst": 10, "ansehen": -5 }, "next": "crampas_naeher" },
+            { "text": "Dann hoffe ich, dass Kessin mich nicht grau macht.",
+              "effects": { "angst": 12, "freude": 5 }, "next": "crampas_warnung" }
+          ]
+        },
+        "crampas_warnung": {
+          "text": "Ich meine, dass Kessin Mauern hat, die man nicht sieht. Und dass manche Menschen hier eher Wächter als Begleiter sind. Aber das sagte ich nicht, Baronin. Vergessen Sie es.",
+          "choices": [
+            { "text": "[Schweigend nachdenken]",
+              "effects": { "angst": 15, "freude": -5 }, "next": "END" },
+            { "text": "Einen Wächter kenne ich. Den anderen suche ich noch.",
+              "effects": { "angst": 18, "freude": 8, "ansehen": -10 }, "next": "crampas_naeher" },
+            { "text": "Ich werde es nicht vergessen — eben weil Sie es sagten.",
+              "effects": { "angst": 12, "freude": 5 }, "next": "END" }
+          ]
+        },
+        "crampas_lacht": {
+          "text": "(Er lacht, und es klingt ehrlich.) Gefährlich! Ja, das ist sie. Aber was ist das Leben ohne ein bisschen Gefahr? Innstetten hat das Ungefährliche gewählt. Das ist sein gutes Recht.",
+          "choices": [
+            { "text": "Und ich wurde Teil seiner ungefährlichen Welt.",
+              "effects": { "angst": 15, "freude": -8 }, "next": "crampas_gefaehrlich" },
+            { "text": "Ich denke, Sie genießen es, zu provozieren, Major.",
+              "effects": { "ansehen": 5, "angst": 8 }, "next": "END" },
+            { "text": "Vielleicht ist Ungefährlichkeit auch eine Form von Fürsorge.",
+              "effects": { "ansehen": 10, "freude": -5 }, "next": "END" }
+          ]
+        },
+        "crampas_gefaehrlich": {
+          "quote": { "text": "Was verboten ist, das eben reizt uns sehr.", "source": "Effi Briest, Kap. XIX" },
+          "text": "(Er lächelt, und das Lächeln erreicht diesmal die Augen.) Ja. Und ich ahne, dass auch Sie diese Fähigkeit besitzen, Baronin — sie wurde Ihnen nur noch nicht erlaubt.",
+          "choices": [
+            { "text": "(weggehen, ohne zu antworten)",
+              "effects": { "freude": 10, "angst": 25, "ansehen": -20 }, "sets": ["spoke_crampas_danger"], "next": "END" },
+            { "text": "(flüstern) Vielleicht haben Sie recht. (dann weggehen)",
+              "effects": { "freude": 15, "angst": 30, "ansehen": -25 }, "sets": ["spoke_crampas_danger"], "next": "END" },
+            { "text": "(kalt) Sie vergessen sich, Major. Guten Tag.",
+              "effects": { "ansehen": 10, "angst": 10, "freude": -10 }, "next": "END" }
+          ]
+        },
+        "crampas_wiedersehen": {
+          "text": "(Er tritt auf Sie zu, als hätten Sie sich verabredet.) Baronin. Die Dünen waren heute früh wunderschön. Ich habe an Sie gedacht.",
+          "choices": [
+            { "text": "(kühl) Das ist nicht angemessen, Major.",
+              "effects": { "ansehen": 10, "angst": 8 }, "next": "END" },
+            { "text": "(leise) Ich war auch dort.",
+              "effects": { "freude": 12, "angst": 20, "ansehen": -15 }, "sets": ["spoke_crampas_danger"], "next": "crampas_gefaehrlich" },
+            { "text": "Die Dünen sind für alle da, Major. Was sonst?",
+              "effects": { "angst": 10, "ansehen": 5 }, "next": "crampas_charmant" }
+          ]
+        },
+        "crampas_vertraut": {
+          "text": "(Er spricht leise, zu nah.) Sie sehen müde aus, Effi. Innstetten sieht es nicht. Aber ich sehe es. Man sieht nur, was man sehen will — oder was man darf.",
+          "choices": [
+            { "text": "(erschrocken zurücktreten) Nennen Sie mich nicht so.",
+              "effects": { "angst": 15, "ansehen": 5 }, "next": "END" },
+            { "text": "(Pause) Ja. Ich bin müde. Von allem.",
+              "effects": { "freude": 8, "angst": 20, "ansehen": -20 }, "next": "END" },
+            { "text": "Sie sehen das, weil Sie suchen, was Sie nicht sehen sollten.",
+              "effects": { "angst": 12, "ansehen": 8 }, "next": "crampas_warnung" }
+          ]
+        },
+        "crampas_spuert_angst": {
+          "text": "(Er sieht Sie scharf an.) Sie zittern ja. Was hat er Ihnen gesagt? (Seine Stimme ist ungewohnt ernst.) Was ist passiert?",
+          "choices": [
+            { "text": "Nichts. Es ist nichts.",
+              "effects": { "angst": 10 }, "next": "END" },
+            { "text": "Ich... ich weiß nicht mehr, wer ich bin.",
+              "effects": { "freude": 5, "angst": 15, "ansehen": -10 }, "next": "crampas_vertraut" },
+            { "text": "(weinen — und dann sofort fassen)",
+              "effects": { "angst": 20, "freude": 5, "ansehen": -15 }, "next": "crampas_vertraut" }
+          ]
+        }
+      }
+    },
+
+    "gieshuebler": {
+      "name": "Alonzo Gieshübler",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_gieshuebler"],
+          "text": "(Er macht eine ungeschickte, aber herzliche Verbeugung.) Gnädige Frau Baronin! Gestatten Sie mir... ich wollte Ihnen einfach sagen, wie sehr Ihre Anwesenheit Kessin... erhellt. Ich hoffe, Sie fühlen sich wohl hier?",
+          "choices": [
+            { "text": "Ehrlich gesagt — noch nicht ganz, Herr Gieshübler.",
+              "effects": { "freude": 5, "angst": -5 }, "next": "giesh_ehrlich" },
+            { "text": "Es ist... neu. Aber ich gewöhne mich daran.",
+              "effects": { "ansehen": 5 }, "next": "giesh_sorge" },
+            { "text": "Ihr Empfang ist das Wärmste, das mir hier begegnet ist, Herr Gieshübler.",
+              "effects": { "freude": 12, "angst": -8 }, "next": "giesh_geruehrt" }
+          ]
+        },
+        "giesh_ehrlich": {
+          "text": "Das kann ich verstehen. (leise) Kessin ist eng. Die Menschen hier sind... vorsichtig mit Neuem. Aber ich bin Ihr Freund, wenn Sie einen brauchen. Ohne Hintergedanken. Das versichere ich Ihnen.",
+          "choices": [
+            { "text": "Das tut mir wohl zu hören. Danke, Herr Gieshübler.",
+              "effects": { "freude": 15, "angst": -10 }, "next": "giesh_geschenk" },
+            { "text": "Freundschaft ohne Hintergedanken — das ist hier eine Rarität.",
+              "effects": { "freude": 8, "angst": 5 }, "next": "giesh_musik" },
+            { "text": "Sie sind sehr gütig. Ich nehme Ihr Angebot dankbar an.",
+              "effects": { "freude": 10, "angst": -8 }, "next": "giesh_geruehrt" }
+          ]
+        },
+        "giesh_sorge": {
+          "text": "Gewöhnen... ja. (nachdenklich) Man gewöhnt sich an vieles. Aber ich hoffe, gnädige Frau, dass Gewöhnung Sie nicht verhärtet. Das wäre schade. Sehr schade.",
+          "choices": [
+            { "text": "Was meinen Sie damit?",
+              "effects": { "angst": 5, "freude": 5 }, "next": "giesh_erklaert" },
+            { "text": "Ich verstehe Sie, Herr Gieshübler.",
+              "effects": { "freude": 8, "angst": -5 }, "next": "giesh_geschenk" },
+            { "text": "Gewöhnung oder Erstarrung — ich fürchte, der Unterschied ist klein.",
+              "effects": { "angst": 10, "freude": -5 }, "next": "giesh_ehrlich" }
+          ]
+        },
+        "giesh_erklaert": {
+          "text": "Nur das, gnädige Frau, was Sie selbst ahnen: dass Lebendigkeit ein kostbares Gut ist. Bewahren Sie sie — was auch immer Kessin Ihnen abfordert.",
+          "choices": [
+            { "text": "Ich werde es versuchen.",
+              "effects": { "freude": 10, "angst": -8 }, "next": "giesh_musik" },
+            { "text": "Manchmal frage ich mich, ob sie schon verloren geht.",
+              "effects": { "angst": 12, "freude": -5 }, "next": "giesh_trost" },
+            { "text": "Danke, Herr Gieshübler. Das gibt mir Kraft.",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" }
+          ]
+        },
+        "giesh_geruehrt": {
+          "text": "(Er wird rot bis an die Ohren.) Oh — das... ich... gnädige Frau! Sie beschämen mich. Ich tue nur, was ein anständiger Mensch tun sollte.",
+          "choices": [
+            { "text": "Das ist leider keine Selbstverständlichkeit in Kessin.",
+              "effects": { "freude": 8, "angst": 5 }, "next": "giesh_geschenk" },
+            { "text": "(lächeln) Damit haben Sie recht. Aber ich schätze es sehr.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "giesh_musik" },
+            { "text": "Anständige Menschen sind selten. Ich bin froh, einen gefunden zu haben.",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" }
+          ]
+        },
+        "giesh_musik": {
+          "text": "Ich hoffe... (er zögert) würden Sie gelegentlich Musik machen wollen? Ich spiele Klavier — bescheiden, das sei zugegeben — aber Musik tröstet. Das ist meine Überzeugung.",
+          "choices": [
+            { "text": "Ja! Das wäre wunderschön.",
+              "effects": { "freude": 15, "angst": -10 }, "next": "giesh_geschenk" },
+            { "text": "Ich singe manchmal. Wäre das recht?",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" },
+            { "text": "Musik... ja. Das ist vielleicht das, was mir fehlt.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "giesh_trost" }
+          ]
+        },
+        "giesh_trost": {
+          "text": "(leise) Gnädige Frau... ich sehe mehr als ich sage. Und ich sage Ihnen: Sie verdienen mehr Freude, als Kessin Ihnen geben kann. Das ist meine bescheidene Überzeugung.",
+          "choices": [
+            { "text": "(bewegt) Herr Gieshübler...",
+              "effects": { "freude": 15, "angst": -12 }, "next": "END" },
+            { "text": "Vielleicht kommt die Freude von innen. Wenn man lernt, sie zu finden.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" },
+            { "text": "Das ist das Freundlichste, was mir jemand je gesagt hat.",
+              "effects": { "freude": 18, "angst": -15 }, "next": "giesh_geschenk" }
+          ]
+        },
+        "giesh_geschenk": {
+          "text": "Darf ich Ihnen... (Er wird rot.) Ich habe mir erlaubt, ein paar Datteln mitzubringen. Aus meiner Kollektion. Ganz bescheiden. Bitte nicht auslachen.",
+          "choices": [
+            { "text": "(lächeln) Wie freundlich! Ich nehme sehr gerne an.",
+              "effects": { "freude": 12, "angst": -8, "ansehen": 5 }, "next": "END" },
+            { "text": "Datteln! Das ist... das ist wunderbar, Herr Gieshübler.",
+              "effects": { "freude": 15, "angst": -10 }, "next": "END" },
+            { "text": "Ich werde sie mit Freude genießen. Danke von Herzen.",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "johanna": {
+      "name": "Johanna",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_johanna"],
+          "text": "(Johanna senkt den Blick, aber ihre Augen beobachten.) Gnädige Frau. Kann ich Ihnen behilflich sein?",
+          "choices": [
+            { "text": "Johanna, ich habe das Gefühl, Sie beobachten mich.",
+              "effects": { "angst": 10, "ansehen": -5 }, "next": "johanna_kalt" },
+            { "text": "Nein danke, Johanna. Ich brauche nichts.",
+              "effects": {}, "next": "johanna_zieht_ab" },
+            { "text": "Johanna — wie lange sind Sie schon im Haus des Barons?",
+              "effects": { "angst": 5 }, "next": "johanna_jahre" }
+          ]
+        },
+        "johanna_kalt": {
+          "text": "Beobachten, gnädige Frau? Das ist meine Pflicht als Hausmädchen. Herr Baron schätzt Ordnung im Haus. Und Aufmerksamkeit.",
+          "choices": [
+            { "text": "Natürlich. Entschuldigung.",
+              "effects": { "angst": 8, "ansehen": 5, "freude": -8 }, "next": "END" },
+            { "text": "Ich glaube, Sie verstehen mich sehr gut, Johanna.",
+              "effects": { "angst": 15, "ansehen": -5 }, "next": "johanna_leer" },
+            { "text": "Was genau beobachten Sie? Ich frage ernsthaft.",
+              "effects": { "angst": 18, "ansehen": -8 }, "next": "johanna_ausweicht" }
+          ]
+        },
+        "johanna_zieht_ab": {
+          "text": "(Sie macht eine kurze Verbeugung und geht. Dabei wendet sie den Kopf noch einmal kurz zurück — ein Blick, der zu lange dauert.)",
+          "choices": [
+            { "text": "[Ihr Blick folgt ihr beunruhigt]",
+              "effects": { "angst": 8 }, "next": "END" },
+            { "text": "[Den Blick ignorieren und weitergehen]",
+              "effects": { "angst": 5 }, "next": "END" },
+            { "text": "Johanna — (Sie dreht sich um.) Nein. Nichts.",
+              "effects": { "angst": 10, "freude": -5 }, "next": "johanna_kalt" }
+          ]
+        },
+        "johanna_leer": {
+          "text": "(Johanna lächelt, ohne dass das Lächeln die Augen erreicht.) Wie gnädige Frau wünscht.",
+          "choices": [
+            { "text": "[Schweigen]",
+              "effects": { "angst": 12 }, "next": "END" },
+            { "text": "Das war alles, Johanna. Sie können gehen.",
+              "effects": { "angst": 8, "ansehen": 5 }, "next": "END" },
+            { "text": "Johanna... ich meine es nicht böse.",
+              "effects": { "angst": 5, "freude": -5 }, "next": "johanna_ausweicht" }
+          ]
+        },
+        "johanna_jahre": {
+          "text": "(Sie überlegt kurz.) Sieben Jahre, gnädige Frau. Seit Herr Baron nach Kessin kam. (Pause.) Ich kenne das Haus.",
+          "choices": [
+            { "text": "Dann kennen Sie es besser als ich.",
+              "effects": { "angst": 8 }, "next": "johanna_kalt" },
+            { "text": "Und... ist das Haus ein gutes Haus?",
+              "effects": { "angst": 15, "freude": -5 }, "next": "johanna_ausweicht" },
+            { "text": "Sieben Jahre. Das ist eine lange Treue.",
+              "effects": { "ansehen": 5 }, "next": "END" }
+          ]
+        },
+        "johanna_ausweicht": {
+          "text": "(Johannas Miene bleibt verschlossen.) Ich tue meine Pflicht, gnädige Frau. Mehr ist nicht zu sagen. Und mehr zu fragen — das empfehle ich nicht.",
+          "choices": [
+            { "text": "[Diese Unterhaltung beenden — sie hat genug gesagt]",
+              "effects": { "angst": 15, "freude": -5 }, "next": "END" },
+            { "text": "Ich höre Sie, Johanna.",
+              "effects": { "angst": 10 }, "next": "END" },
+            { "text": "(nicken — manche Warnungen kommen ohne Worte)",
+              "effects": { "angst": 12 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "rollo": {
+      "name": "Rollo",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_rollo"],
+          "text": "(Rollo kommt schwanzwedelnd auf dich zu. Seine große, dunkle Gestalt ist die einzige in Kessin, die dich ohne Hintergedanken begrüßt. Er legt den Kopf an dein Knie.)",
+          "choices": [
+            { "text": "[Rollo streicheln]",
+              "effects": { "freude": 15, "angst": -10 }, "next": "rollo_glueck" },
+            { "text": "[Rollo kurz beachten und weitergehen]",
+              "effects": { "freude": 3 }, "next": "END" },
+            { "text": "[Sich neben Rollo auf den Boden setzen]",
+              "effects": { "freude": 18, "angst": -15 }, "next": "rollo_ganz_nah" }
+          ]
+        },
+        "rollo_glueck": {
+          "text": "(Rollo drückt sich fester an dich. Keine Erwartungen. Keine gesellschaftlichen Regeln. Nur diese einfache, warme Gegenwart.)",
+          "choices": [
+            { "text": "[Eine Weile bei Rollo bleiben]",
+              "effects": { "freude": 8, "angst": -8 }, "next": "END" },
+            { "text": "[Rollo den Kopf tätscheln und aufstehen]",
+              "effects": { "freude": 5, "angst": -5 }, "next": "END" },
+            { "text": "(leise flüstern) Du bist das Ehrlichste in diesem Haus, Rollo.",
+              "effects": { "freude": 12, "angst": -10 }, "next": "rollo_vertrauen" }
+          ]
+        },
+        "rollo_ganz_nah": {
+          "text": "(Er legt seinen großen Kopf in deinen Schoß. In diesem Moment ist Kessin sehr weit weg. Du schließt die Augen.)",
+          "choices": [
+            { "text": "[Einfach dasitzen und atmen]",
+              "effects": { "freude": 20, "angst": -18 }, "next": "END" },
+            { "text": "[Rollo anschauen — er sieht zurück, ohne zu urteilen]",
+              "effects": { "freude": 15, "angst": -12 }, "next": "rollo_vertrauen" },
+            { "text": "[Nach einer Weile aufstehen, gestärkt]",
+              "effects": { "freude": 12, "angst": -10 }, "next": "END" }
+          ]
+        },
+        "rollo_vertrauen": {
+          "text": "(Rollo schaut dich an mit diesem ruhigen, schwarzen Blick. Als ob er alles wüsste und nichts davon weitererzählen würde.)",
+          "choices": [
+            { "text": "[Ihm alles erzählen, was man niemandem sagen kann]",
+              "effects": { "freude": 15, "angst": -15 }, "next": "END" },
+            { "text": "[Schweigen — manchmal reicht Anwesenheit]",
+              "effects": { "freude": 10, "angst": -10 }, "next": "END" },
+            { "text": "[Aufstehen — und Rollo mitnehmen]",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "kruse": {
+      "name": "Kruse",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_kruse"],
+          "text": "(Kruse hält wortlos die Zügel. Er blickt geradeaus.) Gnädige Frau wünschen die Kutsche?",
+          "choices": [
+            { "text": "Ja, fahren Sie mich zu den Dünen.",
+              "effects": { "freude": 5, "angst": 10 }, "next": "kruse_duenen" },
+            { "text": "Nein, ich gehe nur vorbei. Danke, Kruse.",
+              "effects": {}, "next": "END" },
+            { "text": "Wohin fahren die anderen Damen gewöhnlich?",
+              "effects": { "angst": 5 }, "next": "kruse_wortlos" }
+          ]
+        },
+        "kruse_duenen": {
+          "text": "(Er nickt knapp.) Herr Major Crampas reitet heute auch dort. (Pause. Er sieht geradeaus.) Gnädige Frau wissen das.",
+          "choices": [
+            { "text": "Dann fahren Sie mich trotzdem.",
+              "effects": { "freude": 8, "angst": 20, "ansehen": -10 }, "next": "END" },
+            { "text": "Dann lieber nicht. Ich bleibe hier.",
+              "effects": { "angst": 5, "ansehen": 5 }, "next": "END" },
+            { "text": "Was meinen Sie mit: ich wisse das?",
+              "effects": { "angst": 18, "ansehen": -5 }, "next": "kruse_schweigt" }
+          ]
+        },
+        "kruse_wortlos": {
+          "text": "(Kruse denkt nach. Oder tut so.) Die gnädige Frau von Innstetten war selten draußen. Herr Baron... er bevorzugt das Haus.",
+          "choices": [
+            { "text": "Das stimmt. (ruhig) Danke, Kruse.",
+              "effects": { "angst": 8, "freude": -5 }, "next": "END" },
+            { "text": "Fahren Sie mich irgendwohin. Weg vom Haus.",
+              "effects": { "freude": 8, "angst": 15 }, "next": "kruse_duenen" },
+            { "text": "[Ihn ansehen — dieser Mann beobachtet mehr als er sagt]",
+              "effects": { "angst": 10 }, "next": "kruse_schweigt" }
+          ]
+        },
+        "kruse_schweigt": {
+          "text": "(Kruse sieht sie kurz an, dann wieder geradeaus.) Ich sage nichts, gnädige Frau. Ich fahre nur.",
+          "choices": [
+            { "text": "Das ist vielleicht das Klügste.",
+              "effects": { "angst": 8 }, "next": "END" },
+            { "text": "Dann fahren Sie. Und erzählen Sie niemanden.",
+              "effects": { "freude": 5, "angst": 15, "ansehen": -8 }, "next": "END" },
+            { "text": "[Weggehen — dieser Schweiger weiß zu viel]",
+              "effects": { "angst": 12 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "marietta_tripelli": {
+      "name": "Marietta Tripelli",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_tripelli"],
+          "text": "(Sie lacht laut und ohne Rückhalt.) Meine liebe Baronin! Ich habe von Ihnen gehört! Kessin wird Ihnen die Seele austrocknen, wenn Sie nicht aufpassen. Aber ich kenne das Gegenmittel: Musik, Gesang, Leben!",
+          "choices": [
+            { "text": "Sie sprechen sehr offen, Fräulein Tripelli.",
+              "effects": { "freude": 8, "angst": -5 }, "next": "tripelli_offen" },
+            { "text": "Ich glaube, ich weiß, was Sie meinen.",
+              "effects": { "freude": 12, "angst": 5, "ansehen": -5 }, "next": "tripelli_verbündete" },
+            { "text": "Musik und Gesang... das klingt wundervoll. Singen Sie oft?",
+              "effects": { "freude": 15, "angst": -8 }, "next": "tripelli_singt" }
+          ]
+        },
+        "tripelli_offen": {
+          "text": "Immer! Leben und singen — das ist meine Philosophie. Sie sollten es versuchen. Nicht das Singen unbedingt — das Echtsein. Sehr zu empfehlen.",
+          "choices": [
+            { "text": "Das klingt... verführerisch.",
+              "effects": { "freude": 10, "angst": 8, "ansehen": -5 }, "next": "END" },
+            { "text": "Echtsein kostet in Kessin mehr, als man hat.",
+              "effects": { "angst": 12, "freude": -5 }, "next": "tripelli_verbündete" },
+            { "text": "Ich versuche es. Täglich. Und scheitere täglich.",
+              "effects": { "angst": 8, "freude": 5 }, "next": "tripelli_ernst" }
+          ]
+        },
+        "tripelli_verbündete": {
+          "text": "(nickt) Natürlich wissen Sie es. Alle wissen es. Die Frage ist nur, ob man etwas dagegen tut — oder ob man sich einrichten lässt. (Sie sieht Sie bedeutsam an.)",
+          "choices": [
+            { "text": "Ich werde mich einrichten. Das ist meine Pflicht.",
+              "effects": { "ansehen": 10, "freude": -15 }, "next": "END" },
+            { "text": "Ich weiß es noch nicht.",
+              "effects": { "angst": 10, "freude": 5 }, "next": "tripelli_ernst" },
+            { "text": "Ich tue schon etwas dagegen. Ich spreche mit Ihnen.",
+              "effects": { "freude": 12, "angst": -5 }, "next": "tripelli_singt" }
+          ]
+        },
+        "tripelli_singt": {
+          "text": "(Sie strahlt.) Ob ich singe! In drei Wochen bin ich in Petersburg, dann Wien, dann Mailand! Die Welt ist weit, Baronin. Und auf der Bühne gehört sie einem — zumindest für eine Stunde.",
+          "choices": [
+            { "text": "Das ist eine Art Freiheit, die ich mir nicht vorstellen kann.",
+              "effects": { "freude": 8, "angst": 10 }, "next": "tripelli_freiheit" },
+            { "text": "Ich beneide Sie, Fräulein Tripelli. Aufrichtig.",
+              "effects": { "freude": 10, "angst": 5, "ansehen": -5 }, "next": "END" },
+            { "text": "Und wenn die Stunde endet?",
+              "effects": { "angst": 8, "freude": 5 }, "next": "tripelli_ernst" }
+          ]
+        },
+        "tripelli_freiheit": {
+          "text": "(Sie legt Effi die Hand auf den Arm.) Hören Sie: Freiheit muss man sich nehmen. Niemand gibt sie einem. Das gilt für Bühnen — und für Ehen.",
+          "choices": [
+            { "text": "Das ist ein gefährlicher Rat, Fräulein Tripelli.",
+              "effects": { "angst": 10, "ansehen": 5 }, "next": "END" },
+            { "text": "(leise) Ja. Das ahne ich.",
+              "effects": { "freude": 8, "angst": 15, "ansehen": -8 }, "next": "END" },
+            { "text": "Ich werde darüber nachdenken.",
+              "effects": { "freude": 5, "angst": 10 }, "next": "END" }
+          ]
+        },
+        "tripelli_ernst": {
+          "text": "(Sie wird für einen Moment still.) Wenn die Stunde endet... dann ist man wieder man selbst. Aber man hat gelebt. Das ist nicht nichts, Baronin.",
+          "choices": [
+            { "text": "Gelebt. Ja. Das ist viel.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" },
+            { "text": "Ich bin mir nicht sicher, ob ich das noch weiß — wie das geht.",
+              "effects": { "angst": 15, "freude": -5 }, "next": "tripelli_freiheit" },
+            { "text": "Sie geben mir etwas mit auf den Weg. Danke.",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "kessiner_honoratioren": {
+      "name": "Kessiner Honoratioren",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_honoratioren"],
+          "text": "(Die Herren nicken knapp. Ihre Blicke sind prüfend, ihre Höflichkeit ist kalt.) Baronin von Innstetten. Willkommen in Kessin. Man hat viel von Ihnen gehört.",
+          "choices": [
+            { "text": "Ich danke Ihnen. Ich freue mich auf das gesellschaftliche Leben hier.",
+              "effects": { "ansehen": 10, "freude": -5 }, "next": "honor_kalt" },
+            { "text": "(Schweigen und höflich lächeln)",
+              "effects": { "ansehen": 5, "angst": 5 }, "next": "honor_beobachtend" },
+            { "text": "Was hat man denn gehört, wenn ich fragen darf?",
+              "effects": { "angst": 12, "ansehen": -5 }, "next": "honor_misstrauisch" }
+          ]
+        },
+        "honor_kalt": {
+          "text": "Gesellschaftliches Leben. Ja. (Pause.) Kessin hat seine Eigenheiten. Man muss sie... respektieren. Ihr Herr Gemahl weiß, wie die Dinge hier laufen.",
+          "choices": [
+            { "text": "Natürlich.",
+              "effects": { "angst": 10, "freude": -8 }, "next": "END" },
+            { "text": "Ich freue mich, das zu lernen.",
+              "effects": { "ansehen": 8, "angst": 5 }, "next": "END" },
+            { "text": "Was für Eigenheiten meinen Sie?",
+              "effects": { "angst": 15, "ansehen": -8 }, "next": "honor_misstrauisch" }
+          ]
+        },
+        "honor_beobachtend": {
+          "text": "(Sie tuscheln kurz miteinander, kaum hörbar.) Die neue Baronin. Mal sehen. (Einer wendet sich ab, der andere nickt noch einmal kühl.)",
+          "choices": [
+            { "text": "[Weggehen, innerlich angespannt]",
+              "effects": { "angst": 12, "ansehen": -5 }, "next": "END" },
+            { "text": "[Stehen bleiben und Haltung zeigen]",
+              "effects": { "ansehen": 8, "angst": 8 }, "next": "END" },
+            { "text": "(lächeln und das Gespräch beenden — Haltung ist alles)",
+              "effects": { "ansehen": 10, "angst": 5 }, "next": "END" }
+          ]
+        },
+        "honor_misstrauisch": {
+          "text": "(Sie wechseln einen Blick.) Man hört das Übliche. Eine junge Frau aus gutem Haus. Innstetten spricht gut von Ihnen. Mehr ist nicht zu sagen — noch nicht.",
+          "choices": [
+            { "text": "Ich hoffe, die Zeit wird mir Gelegenheit geben, Sie zu überzeugen.",
+              "effects": { "ansehen": 10, "angst": 8 }, "next": "END" },
+            { "text": "(kühl lächeln — dieser Empfang war eine Prüfung)",
+              "effects": { "ansehen": 5, "angst": 10 }, "next": "END" },
+            { "text": "[Weggehen — manche Schlachten beginnen, bevor man es merkt]",
+              "effects": { "angst": 15, "freude": -8 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "annie": {
+      "name": "Annie",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_annie"],
+          "text": "(Annie steht kerzengerade da. Sie sieht Effi mit großen, ernsten Augen an. Ihr Kleid ist tadellos. Ihre Haltung ist die ihres Vaters.) Mama.",
+          "choices": [
+            { "text": "Annie! Komm zu mir, mein Kind. (Arme öffnen)",
+              "effects": { "freude": 10, "angst": 5 }, "next": "annie_kalt" },
+            { "text": "Annie... wie groß du geworden bist.",
+              "effects": { "freude": 5, "angst": 10 }, "next": "annie_kalt" },
+            { "text": "(Tränen unterdrücken — und lächeln)",
+              "effects": { "freude": -5, "angst": 15 }, "next": "annie_kalt" }
+          ]
+        },
+        "annie_kalt": {
+          "text": "(Annie bewegt sich nicht. Etwas in ihrer Haltung ist zu gerade, zu korrekt.) Papa hat gesagt, ich soll höflich zu dir sein.",
+          "choices": [
+            { "text": "(erschüttert) Nur... höflich?",
+              "effects": { "angst": 25, "freude": -20 }, "next": "annie_schmerz" },
+            { "text": "(Fassung bewahren) Das ist... gut von dir.",
+              "effects": { "angst": 15, "ansehen": 5, "freude": -15 }, "next": "END" },
+            { "text": "Und was hat Annie selbst gedacht — als sie das hörte?",
+              "effects": { "angst": 20, "freude": 5 }, "next": "annie_frage" }
+          ]
+        },
+        "annie_schmerz": {
+          "quote": { "text": "Das Traurigste war nicht, was Effi getan hatte. Das Traurigste war Annie.", "source": "nach Effi Briest, Kap. XXXII" },
+          "text": "(Annie senkt den Blick.) Ich weiß nicht... was ich sonst sein soll. (Pause.) Ich muss jetzt gehen, Mama. Papa wartet.",
+          "choices": [
+            { "text": "[Sie gehen lassen — der Schmerz ist stumm]",
+              "effects": { "angst": 20, "freude": -25, "ansehen": -5 }, "next": "END" },
+            { "text": "Annie — ich liebe dich. Das wollte ich nur sagen.",
+              "effects": { "freude": 8, "angst": 15, "ansehen": -5 }, "next": "annie_ende" },
+            { "text": "(Sie anfassen, bevor sie geht — auch wenn es nur eine Sekunde ist)",
+              "effects": { "freude": 10, "angst": 18 }, "next": "annie_ende" }
+          ]
+        },
+        "annie_frage": {
+          "text": "(Annie sieht sie kurz an — und in diesem Blick ist etwas, das noch nicht ganz verschwunden ist.) Ich... (Pause.) Papa wartet wirklich.",
+          "choices": [
+            { "text": "Geh dann. Ich bin froh, dass ich dich gesehen habe.",
+              "effects": { "freude": 8, "angst": 12 }, "next": "END" },
+            { "text": "[Den Blick festhalten — darin war noch Annie]",
+              "effects": { "freude": 5, "angst": 15 }, "next": "annie_schmerz" },
+            { "text": "Annie — ich hoffe, du vergisst mich nicht ganz.",
+              "effects": { "freude": 5, "angst": 20, "ansehen": -5 }, "next": "annie_ende" }
+          ]
+        },
+        "annie_ende": {
+          "text": "(Annie steht einen Moment still. Dann nickt sie — sehr leise — und geht. Ihr Rücken ist gerade. Zu gerade.)",
+          "choices": [
+            { "text": "[Ihr nachsehen, bis sie um die Ecke ist]",
+              "effects": { "freude": -10, "angst": 20 }, "next": "END" },
+            { "text": "[Sich abwenden — es ist zu viel]",
+              "effects": { "angst": 15, "freude": -15 }, "next": "END" },
+            { "text": "[Stehen bleiben, bis die Stille wieder vollständig ist]",
+              "effects": { "angst": 18, "freude": -12 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "wuellerdorf": {
+      "name": "Geheimrat Wüllersdorf",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_wuellerdorf"],
+          "text": "Baronin... ich muss ehrlich mit Ihnen sein. Was hier geschehen ist — und was folgen wird — ist... (Er stockt.) Es ist zwecklos, aber es ist trotzdem notwendig. So denkt Innstetten. So denkt die Gesellschaft.",
+          "choices": [
+            { "text": "Was meinen Sie — zwecklos, aber notwendig?",
+              "effects": { "angst": 15 }, "next": "wueller_erklaert" },
+            { "text": "Sie billigen das Duell also auch.",
+              "effects": { "angst": 20, "freude": -10 }, "next": "wueller_gesellschaft" },
+            { "text": "Warum kommen Sie zu mir? Was erwarten Sie von mir?",
+              "effects": { "angst": 15, "freude": -5 }, "next": "wueller_warum" }
+          ]
+        },
+        "wueller_erklaert": {
+          "text": "Das Duell, Baronin. Die Ehre muss wiederhergestellt werden — auch wenn Crampas seit Jahren tot sein könnte und niemand davon wüsste. Die Gesellschaft braucht ihr Opfer. Das ist der Mechanismus.",
+          "choices": [
+            { "text": "Das ist... Wahnsinn.",
+              "effects": { "angst": 20, "freude": -15 }, "next": "wueller_ja" },
+            { "text": "Es gibt keinen anderen Weg?",
+              "effects": { "angst": 15 }, "next": "wueller_nein" },
+            { "text": "Und Sie — stehen Sie daneben und schauen zu?",
+              "effects": { "angst": 18, "ansehen": -8 }, "next": "wueller_gefangen" }
+          ]
+        },
+        "wueller_gesellschaft": {
+          "quote": { "text": "Und nun frage ich dich: Soll ich da ein Fest feiern und dem Götzen Ehre antun?", "source": "Innstetten — Effi Briest, Kap. XXVII" },
+          "text": "Billigen? Nein. Verstehen? Ja. Das ist der Unterschied, und dieser Unterschied macht das Leben erträglich — oder unerträglich. Je nachdem, auf welcher Seite man steht.",
+          "choices": [
+            { "text": "[Schweigen. Es gibt nichts mehr zu sagen.]",
+              "effects": { "angst": 15, "freude": -10 }, "next": "END" },
+            { "text": "Ich stehe offensichtlich auf der falschen Seite.",
+              "effects": { "angst": 20, "freude": -15, "ansehen": -10 }, "next": "wueller_ja" },
+            { "text": "Ich verstehe nicht. Und ich will es nicht verstehen.",
+              "effects": { "angst": 18, "freude": -8 }, "next": "wueller_nein" }
+          ]
+        },
+        "wueller_warum": {
+          "text": "Ich erwarte nichts. (Er sieht sie an.) Ich kam, weil mir Ihr Leid nicht gleichgültig ist — und weil Innstetten es mir bat. Zwei Dinge, die sich nicht vertragen, aber beide wahr sind.",
+          "choices": [
+            { "text": "Das ist... ein seltsamer Trost.",
+              "effects": { "freude": 5, "angst": 12 }, "next": "wueller_erklaert" },
+            { "text": "Sagen Sie Innstetten, es tut mir leid. Das ist alles, was ich habe.",
+              "effects": { "angst": 15, "freude": -10 }, "next": "END" },
+            { "text": "Wofür steht Ihre eigene Meinung, Herr Wüllersdorf?",
+              "effects": { "angst": 12 }, "next": "wueller_gefangen" }
+          ]
+        },
+        "wueller_gefangen": {
+          "text": "(leise) Ich stehe daneben und schaue zu, weil ich in demselben Spiel gefangen bin. Wir alle sind es. Innstetten. Crampas. Sie. Ich. Niemand hat gewählt, mitzumachen — und niemand kommt heraus.",
+          "choices": [
+            { "text": "Das ist die traurigste Wahrheit, die ich je gehört habe.",
+              "effects": { "angst": 18, "freude": -15 }, "next": "END" },
+            { "text": "Dann sind wir alle Opfer — auch die Täter.",
+              "effects": { "angst": 15, "freude": -8 }, "next": "END" },
+            { "text": "[Weggehen — diese Wahrheit ist unerträglich]",
+              "effects": { "angst": 20, "freude": -18 }, "next": "END" }
+          ]
+        },
+        "wueller_ja": {
+          "text": "(leise) Ja. Wahrscheinlich ist es das — Wahnsinn. Aber wir sind in dem Spiel gefangen. Alle von uns. Auch ich.",
+          "choices": [
+            { "text": "[Weggehen]",
+              "effects": { "angst": 10, "freude": -10 }, "next": "END" },
+            { "text": "Dann warum macht man trotzdem mit?",
+              "effects": { "angst": 15, "freude": -8 }, "next": "wueller_gefangen" },
+            { "text": "Ich hoffe, Sie können nachts noch schlafen, Herr Wüllersdorf.",
+              "effects": { "angst": 12, "ansehen": -5 }, "next": "END" }
+          ]
+        },
+        "wueller_nein": {
+          "text": "Nein. Nicht für Innstetten. Nicht in dieser Gesellschaft. Es tut mir leid, Baronin. Von Herzen.",
+          "choices": [
+            { "text": "[Weggehen]",
+              "effects": { "angst": 20, "freude": -20 }, "next": "END" },
+            { "text": "Ihr Mitgefühl ändert nichts.",
+              "effects": { "angst": 15, "freude": -15 }, "next": "END" },
+            { "text": "Und trotzdem — danke, dass Sie es mir sagten.",
+              "effects": { "angst": 10, "freude": -5 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "roswitha": {
+      "name": "Roswitha",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_roswitha"],
+          "text": "Gnädige Frau! (Sie nimmt ihre Hand.) Ich bin so froh, dass ich bei Ihnen sein kann. Ich frage nicht nach dem Warum und Wieso — das ist nicht meine Art. Ich bin einfach da.",
+          "choices": [
+            { "text": "Roswitha... du weißt nicht, wie gut das tut.",
+              "effects": { "freude": 20, "angst": -15 }, "next": "roswitha_warm" },
+            { "text": "Du bist gut, Roswitha. Besser als ich es verdiene.",
+              "effects": { "freude": 10, "angst": 10 }, "next": "roswitha_widerspruch" },
+            { "text": "Ich weiß nicht, was ich ohne dich täte.",
+              "effects": { "freude": 18, "angst": -12 }, "next": "roswitha_treue" }
+          ]
+        },
+        "roswitha_warm": {
+          "quote": { "text": "Roswitha weinte, und das war das Beste, was sie tun konnte.", "source": "nach Effi Briest, Kap. XXXV" },
+          "text": "Ich bin Ihre Roswitha — das ist alles. Und das werde ich bleiben. Was auch immer kommt. Das haben Sie mir mal gegeben, gnädige Frau: das Gefühl, dass jemand mich braucht.",
+          "choices": [
+            { "text": "(Sie umarmen sie)",
+              "effects": { "freude": 15, "angst": -10 }, "next": "END" },
+            { "text": "Ich brauche dich. Heute mehr als je.",
+              "effects": { "freude": 12, "angst": -8 }, "next": "roswitha_treue" },
+            { "text": "Du hast mir mehr gegeben, als ich dir je geben konnte.",
+              "effects": { "freude": 10, "angst": 5 }, "next": "roswitha_widerspruch" }
+          ]
+        },
+        "roswitha_widerspruch": {
+          "text": "Verdiene! (Sie schüttelt entschieden den Kopf.) Das sagen nur die Guten. Die Bösen denken nie daran, ob sie's verdienen. Also lassen Sie das, gnädige Frau.",
+          "choices": [
+            { "text": "(lächeln trotz allem)",
+              "effects": { "freude": 12, "angst": -10 }, "next": "END" },
+            { "text": "Du machst es mir sehr schwer, mich zu bestrafen.",
+              "effects": { "freude": 8, "angst": -5 }, "next": "roswitha_warm" },
+            { "text": "Ich wünschte, ich könnte es glauben, Roswitha.",
+              "effects": { "freude": 5, "angst": 8 }, "next": "roswitha_glaube" }
+          ]
+        },
+        "roswitha_treue": {
+          "text": "(Sie drückt ihre Hand fester.) Ich sage Ihnen was: die Leute da draußen, die reden. Aber was reden die schon. Ich kenn die gnädige Frau. Und das zählt mehr.",
+          "choices": [
+            { "text": "Du hast ein goldenes Herz, Roswitha.",
+              "effects": { "freude": 15, "angst": -10 }, "next": "END" },
+            { "text": "Wenn alle so dächten wie du...",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" },
+            { "text": "(schweigen und einfach froh sein, dass sie da ist)",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" }
+          ]
+        },
+        "roswitha_glaube": {
+          "text": "Dann glauben Sie's nicht — und ich sage's trotzdem weiter! (Sie lacht kurz.) Das ist mein gutes Recht als Roswitha.",
+          "choices": [
+            { "text": "(lachen — echtes Lachen, das erste seit Tagen)",
+              "effects": { "freude": 18, "angst": -15 }, "next": "END" },
+            { "text": "Du bist unverbesserlich, weißt du das?",
+              "effects": { "freude": 12, "angst": -8 }, "next": "END" },
+            { "text": "Ich danke dir dafür.",
+              "effects": { "freude": 10, "angst": -8 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "dr_rummschuettel": {
+      "name": "Dr. Rummschüttel",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_dr_rummschuettel"],
+          "text": "Baronin... (er klappt seinen Koffer zu) Ihr Körper zeigt, was die Seele nicht mehr verbergen kann. Ruhe. Frische Luft. Wenig Aufregung. Das ist mein Rezept — so unzulänglich es ist.",
+          "choices": [
+            { "text": "Ist das alles, Herr Doktor?",
+              "effects": { "angst": 10 }, "next": "arzt_ehrlich" },
+            { "text": "Ich werde es versuchen.",
+              "effects": { "ansehen": 5 }, "next": "arzt_mahnt" },
+            { "text": "Mein Körper. Und was zeigt meine Seele?",
+              "effects": { "angst": 12, "freude": 5 }, "next": "arzt_seele" }
+          ]
+        },
+        "arzt_ehrlich": {
+          "text": "(Er sieht sie lange an — der Blick eines Mannes, der vieles gesehen hat.) Ehrlich gesagt: nein. Was Sie brauchen, kann ich nicht verschreiben. Aber das wissen Sie selbst.",
+          "choices": [
+            { "text": "Ja. Ich weiß.",
+              "effects": { "angst": 5, "freude": 5 }, "next": "END" },
+            { "text": "Was ich brauche, kann niemand mehr geben.",
+              "effects": { "angst": 15, "freude": -10 }, "next": "arzt_mahnt" },
+            { "text": "Sagen Sie es trotzdem. Manchmal hilft das Aussprechen.",
+              "effects": { "angst": 8, "freude": 8 }, "next": "arzt_seele" }
+          ]
+        },
+        "arzt_mahnt": {
+          "text": "Gut. Und noch eins: Grübeln hilft nicht. Die Vergangenheit lässt sich nicht kurieren — weder mit Pulver noch mit Reue. Schauen Sie nach vorn, wenn Sie können.",
+          "choices": [
+            { "text": "Nach vorn... (leises Lachen) Ja.",
+              "effects": { "freude": 8, "angst": -5 }, "next": "END" },
+            { "text": "Es gibt kein Vorn mehr für mich.",
+              "effects": { "angst": 15, "freude": -15 }, "next": "END" },
+            { "text": "Ich versuche es täglich. Heute gelingt es mir nicht.",
+              "effects": { "angst": 10, "freude": -5 }, "next": "arzt_ehrlich" }
+          ]
+        },
+        "arzt_seele": {
+          "text": "(Er pausiert.) Die Seele zeigt... Erschöpfung. Nicht Schlechtigkeit — das sage ich ausdrücklich. Und etwas, das aussieht wie... Heimweh. Nach etwas, das Sie verloren haben.",
+          "choices": [
+            { "text": "Nach mir selbst, vielleicht.",
+              "effects": { "freude": 8, "angst": 10 }, "next": "END" },
+            { "text": "Nach Hohen-Cremmen. Nach dem Leben davor.",
+              "effects": { "freude": 10, "angst": 8 }, "next": "arzt_mahnt" },
+            { "text": "Sie sind ein guter Arzt, Herr Doktor. Auch für die Seele.",
+              "effects": { "freude": 10, "angst": -5 }, "next": "END" }
+          ]
+        }
+      }
+    },
+
+    "zwicker": {
+      "name": "Ministerialrätin Zwicker",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "sets": ["spoke_zwicker"],
+          "text": "Baronin von Innstetten! Ich habe von Ihrer... Geschichte gehört. (lächelt, ohne Wärme) Hier in Bad Ems treffen sich so viele interessante Schicksale. Man muss das Beste draus machen, nicht wahr?",
+          "choices": [
+            { "text": "Ich bin hier zur Erholung, nicht zur Unterhaltung anderer.",
+              "effects": { "ansehen": 5, "freude": -5 }, "next": "zwicker_beleidigt" },
+            { "text": "(höflich lächeln und schweigen)",
+              "effects": { "ansehen": 5, "angst": 5 }, "next": "zwicker_weitermacht" },
+            { "text": "Interessante Schicksale. (kalt) Sagen Sie mir, Frau Ministerialrätin — amüsiert Sie meines?",
+              "effects": { "angst": 10, "ansehen": -5, "freude": 5 }, "next": "zwicker_getroffen" }
+          ]
+        },
+        "zwicker_beleidigt": {
+          "text": "Oh! Aber natürlich! (immer noch lächelnd — das Lächeln sitzt fest) Ich meinte es freundlich. Wir sind doch alle nur Menschen. Apropos — haben Sie von der Gräfin Berchtesgaden gehört? Reizende Geschichte...",
+          "choices": [
+            { "text": "[Unhöflich weggehen]",
+              "effects": { "ansehen": -5, "freude": -5 }, "next": "END" },
+            { "text": "Nein. Und ich möchte es auch nicht hören.",
+              "effects": { "ansehen": 0, "angst": 5 }, "next": "END" },
+            { "text": "(eine Sekunde lächeln, dann kühl) Ich fürchte, ich habe einen Termin.",
+              "effects": { "ansehen": 5, "freude": -5 }, "next": "END" }
+          ]
+        },
+        "zwicker_weitermacht": {
+          "text": "Man muss eben charmant sein, nicht wahr? Das ist der Schlüssel. Im übrigen — der Doktor Rummschüttel ist hier auch. Sollen wir heute Nachmittag gemeinsam auf der Promenade...",
+          "choices": [
+            { "text": "Danke, nein.",
+              "effects": { "ansehen": 0, "angst": 5 }, "next": "END" },
+            { "text": "Vielleicht. Ich melde mich.",
+              "effects": { "ansehen": 5, "angst": 8 }, "next": "END" },
+            { "text": "Ich bevorzuge die Promenade allein, Frau Zwicker.",
+              "effects": { "ansehen": -5, "freude": 5 }, "next": "zwicker_beleidigt" }
+          ]
+        },
+        "zwicker_getroffen": {
+          "text": "(Sie blinzelt — das erste echte Gefühl in diesem Gespräch.) Amüsieren... nein. (Pause.) Aber es interessiert mich. Der Unterschied ist kleiner, als er sein sollte. Das gebe ich zu.",
+          "choices": [
+            { "text": "Diese Ehrlichkeit ehrt Sie, Frau Zwicker.",
+              "effects": { "ansehen": 5, "freude": 5 }, "next": "zwicker_selten_ehrlich" },
+            { "text": "Dann haben wir uns nichts mehr zu sagen.",
+              "effects": { "angst": 8, "ansehen": -5 }, "next": "END" },
+            { "text": "(weggehen — genug für heute)",
+              "effects": { "angst": 5 }, "next": "END" }
+          ]
+        },
+        "zwicker_selten_ehrlich": {
+          "text": "(Sie lacht kurz — diesmal echt.) Ehrlichkeit in Bad Ems! Das ist selten. (Sie wird wieder verbindlich.) Auf der Promenade, Baronin — falls Sie doch Gesellschaft wollen. Ich bin meistens da.",
+          "choices": [
+            { "text": "Ich werde es mir überlegen.",
+              "effects": { "angst": 5, "ansehen": 5 }, "next": "END" },
+            { "text": "Vielleicht. Manchmal ist Gesellschaft besser als Einsamkeit.",
+              "effects": { "freude": 5, "angst": 5 }, "next": "END" },
+            { "text": "[Weggehen — diese Frau ist nicht so gefährlich wie zuerst gedacht]",
+              "effects": { "freude": 3, "angst": -3 }, "next": "END" }
+          ]
+        }
+      }
+    }
+
+  },
+
+  "items": {
+
+    "heliotrop": {
+      "name": "Heliotrop",
+      "onInteract": {
+        "text": "Du betrachtest den Heliotrop. Das kühle Blaugrün erinnert dich an deine Mutter — ruhig, beständig, unerschütterlich. Beständigkeit... oder Erstarrung? Der Stein ist schön. Und kalt.",
+        "effects": { "angst": 5, "freude": -5, "ansehen": 0 }
+      }
+    },
+
+    "sonnenuhr": {
+      "name": "Sonnenuhr",
+      "onInteract": {
+        "quote": { "text": "Das ist ein zu weites Feld.", "source": "Herr von Briest — Effi Briest, Kap. XXXVI" },
+        "text": "Die Sonnenuhr im Garten. Der Zeiger wirft einen Schatten, der sich unaufhaltsam bewegt. 'Non omnia possumus omnes' — nicht alles ist uns allen möglich. Die Zeit kennt kein Zurück.",
+        "effects": { "angst": 8, "freude": -5, "ansehen": 0 }
+      }
+    },
+
+    "tannenzapfen": {
+      "name": "Tannenzapfen",
+      "onInteract": {
+        "text": "Ein Tannenzapfen, aufgesammelt auf einem Spaziergang. Als Kind hast du solche Dinge gesammelt — Steine, Zapfen, getrocknete Blüten. Diese Erinnerung ist noch warm.",
+        "effects": { "freude": 10, "angst": -8, "ansehen": 0 }
+      }
+    },
+
+    "rote_seidenampel": {
+      "name": "Rote Seidenampel",
+      "onInteract": {
+        "quote": { "text": "Die Angst ist eine Art Schuld, die man nicht bezahlt hat.", "source": "nach Effi Briest, Kap. VI" },
+        "text": "Die rote Seidenampel wirft ein blutrotes Licht auf den Flur. Innstetten hat dir von dem Chinesen erzählt — der Chinese, der hier starb. Du weißt, dass Innstetten die Spukgeschichte kennt und sie benutzt. Trotzdem läuft dir ein Schauer über den Rücken.",
+        "effects": { "angst": 25, "freude": -10, "ansehen": 0 }
+      }
+    },
+
+    "chinesisches_bild": {
+      "name": "Bild des Chinesen",
+      "onInteract": {
+        "sets": ["examined_chinese"],
+        "quote": { "text": "Er benutzte die Spukgeschichte. Er wusste, was er tat.", "source": "nach Effi Briest, Kap. VII" },
+        "text": "Ein gemaltes Porträt — oder das, was man dafür hält. Die Augen des Mannes scheinen dich zu verfolgen. Innstetten nutzt diese Geschichte als Instrument. Du weißt das. Und trotzdem: Die Angst ist echt.",
+        "effects": { "angst": 30, "freude": -15, "ansehen": 0 }
+      }
+    },
+
+    "haifisch_statue": {
+      "name": "Ausgestopfter Haifisch",
+      "onInteract": {
+        "text": "Ein ausgestopfter Haifisch, hängend im Flur. Fremd, stumm, bedrohlich. In einem Landrats-Haus in Pommern. Wer hat ihn hierher gebracht? Wozu? Manche Dinge im Haus des Barons haben keine Erklärung — und sollen keine haben.",
+        "effects": { "angst": 15, "freude": -5, "ansehen": 0 }
+      }
+    },
+
+    "krokodil_statue": {
+      "name": "Ausgestopftes Krokodil",
+      "onInteract": {
+        "text": "Das Krokodil liegt auf dem Boden des Flurs wie etwas, das schläft — und nicht schläft. Glasaugen, die alles sehen. Kessin ist voller solcher Dinge: stumm, fremd, beobachtend. Wie Johanna.",
+        "effects": { "angst": 12, "freude": -5, "ansehen": 0 }
+      }
+    },
+
+    "datteln": {
+      "name": "Datteln (Geschenk Gieshüblers)",
+      "onInteract": {
+        "text": "Die Datteln, die Gieshübler dir mitgebracht hat. Süß, exotisch, ein kleines Fest für sich. In Kessin ein seltenes Zeichen echter, uneigennütziger Freundschaft. Du isst eine — und denkst an Gieshüblers rotes Gesicht.",
+        "effects": { "freude": 12, "angst": -8, "ansehen": 5 }
+      }
+    },
+
+    "schlitten": {
+      "name": "Der Schlitten",
+      "onInteract": {
+        "sets": ["examined_schlitten"],
+        "quote": { "text": "Es war ein Fehler, zugegeben. Aber war es ihrer?", "source": "nach Effi Briest, Kap. XXVII" },
+        "text": "Krusens Schlitten. Er fährt dich durch die Dünen — und Major von Crampas reitet nebenher. Die Fahrten werden länger. Der Weg durch die Dünen ist dunkel und weit, und niemand sieht euch. Du weißt, wohin das führt.",
+        "effects": { "freude": 5, "angst": 20, "ansehen": -10 }
+      }
+    },
+
+    "schreibpult": {
+      "name": "Schreibpult — Geheimfach",
+      "onInteract": {
+        "quote": { "text": "Er heiratete nicht aus Liebe — aber das war kein Verbrechen. Das Verbrechen war, dass er es nie sagte.", "source": "nach Effi Briest, Kap. XXVII" },
+        "text": "Du öffnest das Geheimfach in deinem alten Schreibpult. Du hast diese Briefe vergessen — oder dich bemüht, sie zu vergessen. Die Briefe von Crampas. Jetzt liegen sie in Innstettens Hand. Alles ist vorbei.",
+        "effects": { "angst": 50, "freude": -30, "ansehen": -30 },
+        "sets": ["found_letters"]
+      }
+    },
+
+    "duellpistolen": {
+      "name": "Duellpistolen",
+      "onInteract": {
+        "quote": { "text": "Innstetten kannte das Gesellschaftsgericht, das er fürchtete, und er beugte sich ihm.", "source": "nach Effi Briest, Kap. XXVII" },
+        "text": "Zwei Pistolen, ordentlich nebeneinander in einem Holzkasten. Du verstehst sofort. Crampas wird sterben. Nicht heute, nicht morgen — aber er wird sterben. Und es geschieht in deinem Namen, ohne dass du gefragt wurdest.",
+        "effects": { "angst": 40, "freude": -25, "ansehen": -10 }
+      }
+    },
+
+    "trostbrief": {
+      "name": "Brief von Roswitha",
+      "onInteract": {
+        "quote": { "text": "Roswitha war treu. Und Treue ist, wenn man bleibt, obwohl man fragen könnte.", "source": "nach Effi Briest, Kap. XXXV" },
+        "text": "'Gnädige Frau, ich denke immer an Sie und bete für Sie jeden Abend. Es ist mir egal, was die Leute sagen. Sie waren immer gut zu mir. Ihre Roswitha.' — Die Tinte ist an einer Stelle verwischt. Von einer Träne, vielleicht.",
+        "effects": { "freude": 18, "angst": -12, "ansehen": 0 }
+      }
+    },
+
+    "kindheitserinnerung": {
+      "name": "Kindheitserinnerung",
+      "onInteract": {
+        "text": "Ein getrockneter Tannenzapfen. Du hast ihn aus Hohen-Cremmen mitgenommen, damals, als du das erste Mal abreistest. Er hat alle Reisen überlebt — Kessin, Berlin, das Exil. Er liegt in deiner Hand und ist so leicht wie eine vergangene Welt.",
+        "effects": { "freude": 8, "angst": 15, "ansehen": 0 }
+      }
+    }
+
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_anleitung": "Drei narrative Enden je nach kritischem Statuswert. Texte frei bearbeitbar.",
+
+  "nervenzusammenbruch": {
+    "title": "Der Zusammenbruch",
+    "triggerLabel": "Angst / Instabilität: Kritisch",
+    "text": "Die Angst hat sich aufgestaut, Jahr um Jahr, Nacht um Nacht — eine Flut ohne Namen, ohne Form, nur mit Gewicht. Effi hat versucht, standzuhalten: mit Haltung, mit Pflichtbewusstsein, mit dem Lächeln, das man von ihr erwartete. Aber Wände, die man von innen baut, halten nicht ewig. Nun ist sie durchgebrochen.\n\nDie Ärzte nennen es ein Nervenleiden. Fontane nennt es das Ergebnis einer Gesellschaft, die von Frauen das Unmögliche verlangt — und das Ergebnis dann ihre Schuld nennt.",
+    "quote": "Das ist ein zu weites Feld.",
+    "quoteSource": "Herr von Briest — Effi Briest, Kapitel XXXVI"
+  },
+
+  "aechtung": {
+    "title": "Die Ächtung",
+    "triggerLabel": "Gesellschaftliches Ansehen: Zerstört",
+    "text": "Die Gesellschaft hat gesprochen. Ihr Urteil ist still und endgültig: Effi existiert nicht mehr. Man grüßt sie nicht. Man lädt sie nicht ein. Man liest ihre Briefe nicht. Das Schlimmste an der gesellschaftlichen Ächtung ist nicht der Lärm — es ist das Schweigen, das sagt: Du hast aufgehört zu zählen.\n\nInnstetten hat getan, was die Gesellschaft von ihm verlangte. Die Gesellschaft hat ihn dafür respektiert. Effi hat bezahlt, was sie nie eingewilligt hatte zu schulden.",
+    "quote": "Ich klage niemanden an — auch mich nicht. Aber es ist schade.",
+    "quoteSource": "nach Effi Briest, Kapitel XXXVI"
+  },
+
+  "resignation": {
+    "title": "Die Resignation",
+    "triggerLabel": "Lebensfreude / Trost: Erloschen",
+    "text": "Irgendwann hört man auf zu kämpfen. Nicht weil man aufgibt — sondern weil man vergessen hat, wofür man kämpfte. Effi atmet noch. Effi geht noch durch die Zimmer. Aber das Lachen ist weg, und die Leichtigkeit ist weg.\n\nHohen-Cremmen, die Schaukel, die Freundinnen, der Garten — alles liegt hinter ihr wie eine Geschichte, die jemand anderem passiert ist. Effi ist gestorben, bevor sie gestorben ist.",
+    "quote": "Rollo lag auf der Erde, den Kopf auf ihre Knie gedrückt. Er fragte nicht, was sie getan hatte.",
+    "quoteSource": "nach Effi Briest, Kapitel XXXVI"
+  }
+}

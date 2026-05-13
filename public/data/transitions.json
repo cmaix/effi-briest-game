@@ -1,0 +1,49 @@
+{
+  "_anleitung": "Briefe und Zeitungsmeldungen, die vor Weltübergängen eingeblendet werden. 'trigger': targetScene-Key des Ziels.",
+
+  "transitions": [
+
+    {
+      "trigger": "KessinScene",
+      "type": "brief",
+      "from": "Baron Geert von Innstetten",
+      "to": "Effi",
+      "date": "Hohen-Cremmen, Oktober 1878",
+      "title": "Der Brief des Bräutigams",
+      "text": "Meine liebste Effi,\n\ndie Nachricht Deiner Einwilligung hat mich mit einer Freude erfüllt, wie ich sie lange nicht mehr kannte. Das Landrätshaus in Kessin ist schlicht, doch ich habe es nach meinen bescheidenen Kräften ausgestattet — eine rote Seidenampel wirft ihr warmes Licht über das Zimmer, das ich Dir zugedacht habe.\n\nKessin ist nicht Hohen-Cremmen. Die See liegt nah, und im Winter pfeift der Wind durch die Weiden. Aber Du bist jung und heiter, und ich vertraue darauf, daß Du auch einem strengeren Lande Freude abzugewinnen weißt.\n\nAuf baldiges Wiedersehen.\n\nIn herzlicher Ergebenheit,\nGeert von Innstetten",
+      "quote": {
+        "text": "Innstetten war ein Mann von Charakter und Grundsätzen, ein Mann, den man achten mußte.",
+        "source": "Theodor Fontane — Effi Briest, Kap. IV"
+      }
+    },
+
+    {
+      "trigger": "BerlinScene",
+      "type": "zeitung",
+      "from": "Berliner Tageblatt",
+      "to": null,
+      "date": "Berlin, Frühjahr 1885",
+      "title": "Amtliche Beförderungen",
+      "text": "BERLIN. Wie wir aus zuverlässiger Quelle erfahren, wurde Landrat Baron Geert von Innstetten (Kessin, Pommern) durch Allerhöchsten Erlaß in das Ministerium des Innern nach Berlin berufen. Der Baron, der sich durch sein staatsmännisches Wirken in der Provinz hervorragend ausgezeichnet hat, wird zukünftig als Geheimer Regierungsrat der Hauptstadt vorstehen.\n\nDie Gesellschaft der Residenz darf sich auf eine bedeutende Verstärkung ihrer Kreise freuen. Gattin Effi von Innstetten, geborene von Briest, begleitet den Baron in die Hauptstadt.",
+      "quote": {
+        "text": "Berlin war groß und fremd, und Effi fand sich darin wie in einem Traum, der schön war und doch beengte.",
+        "source": "Theodor Fontane — Effi Briest, Kap. XVIII"
+      }
+    },
+
+    {
+      "trigger": "ExilScene",
+      "type": "brief",
+      "from": "Roswitha",
+      "to": "Effi von Innstetten",
+      "date": "Berlin, Herbst 1887",
+      "title": "Roswithas Brief",
+      "text": "Gnädige Frau,\n\nnun bin ich doch bei Ihnen, wie ich es Ihnen versprochen hatte, so wahr mir Gott helfe. Die gnädige Frau braucht jemanden, und ich bin da.\n\nDas Fräulein Annie war hart, und ich will nichts sagen, denn der Herr Baron hat es so gewollt. Aber ich denke, daß die Mutter doch die Mutter bleibt, und daß kein Paragraph und kein Gericht das ändern kann.\n\nIch bringe Ihnen Datteln von Gieshübler — er hat sich erkundigt und läßt schön grüßen. In Kessin war es nicht immer gut, aber er war immer gut.\n\nIhre treue Roswitha",
+      "quote": {
+        "text": "Roswitha war einfach und gut, und das Einfache und Gute hat seinen eigenen Adel.",
+        "source": "Theodor Fontane — Effi Briest, Kap. XXIV"
+      }
+    }
+
+  ]
+}

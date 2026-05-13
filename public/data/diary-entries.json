@@ -1,0 +1,183 @@
+{
+  "_anleitung": "Jeder Eintrag erscheint im Tagebuch sobald das GameState-Flag gesetzt ist. 'order' bestimmt die Reihenfolge (aufsteigend = chronologisch). Texte können frei bearbeitet werden.",
+
+  "entries": [
+
+    {
+      "flag":  "spoke_vater",
+      "order": 10,
+      "date":  "Hohen-Cremmen, Herbst 1878",
+      "title": "Vater",
+      "text":  "Heute sprach ich mit Vater. Er rauchte seine Pfeife und sah in den Garten, wie er das immer tut, wenn ihm etwas schwer auf der Seele liegt. \"Das ist einfach zu weitläufig\", sagte er schließlich — das sagt er immer, wenn er eigentlich sehr viel sagen möchte, aber nicht weiß, wie man anfängt. Ich glaube, er weiß genauso wenig wie ich, ob das alles richtig ist."
+    },
+
+    {
+      "flag":  "spoke_mutter",
+      "order": 20,
+      "date":  "Hohen-Cremmen",
+      "title": "Mutter",
+      "text":  "Mutter sagt, gesellschaftliches Ansehen sei kein Luxus, sondern Schutz. Sie sagt es so bestimmt, dass ich fast glaube, sie redet sich selbst damit ein. Ich habe gefragt, ob das Ansehen sie glücklich gemacht habe. Sie hat das Fenster aufgemacht und das Gespräch damit beendet. Manche Antworten kommen als Schweigen."
+    },
+
+    {
+      "flag":  "spoke_niemeyer",
+      "order": 30,
+      "date":  "Hohen-Cremmen",
+      "title": "Pastor Niemeyer",
+      "text":  "Niemeyer hat gesagt, Pflichtbewusstsein adelt — aber auch, dass Gott dem Menschen Empfindungen gegeben habe, damit er sie achte, nicht übergehe. Ich frage mich, was gilt, wenn beides in verschiedene Richtungen weist. Er hat für mich gebetet. Das ist mehr, als die meisten tun."
+    },
+
+    {
+      "flag":  "spoke_hertha",
+      "order": 40,
+      "date":  "Hohen-Cremmen, der letzte Nachmittag",
+      "title": "Hertha",
+      "text":  "Hertha wollte, dass ich auf die Schaukel komme. \"Eine Baronin springt!\" hat sie gerufen und dabei so herzlich gelacht, dass ich mitgelacht habe — und für einen Augenblick vergaß, dass morgen alles anders sein wird. Hertha hat mir Mut gegeben, ohne es zu wissen."
+    },
+
+    {
+      "flag":  "spoke_bertha",
+      "order": 45,
+      "date":  "Hohen-Cremmen",
+      "title": "Bertha",
+      "text":  "Bertha hat mich geradeheraus gefragt, ob er nett sei. Ich habe geantwortet, er sei korrekt. Das klang ehrlicher als nett, fand ich. Bertha hat mich einen Moment angesehen — dann genickt. Ich glaube, sie hat verstanden, was ich eigentlich meinte."
+    },
+
+    {
+      "flag":  "spoke_hulda",
+      "order": 50,
+      "date":  "Hohen-Cremmen",
+      "title": "Hulda",
+      "text":  "Hulda träumt von Bällen und Kleidern und gesellschaftlichem Glanz. \"Schreib mir alles!\", hat sie gesagt. Ich werde schreiben. Obwohl ich nicht sicher bin, ob das, was ich schreiben werde, das ist, was sie lesen möchte."
+    },
+
+    {
+      "flag":  "verlobt_innstetten",
+      "order": 60,
+      "date":  "Hohen-Cremmen, kurz danach",
+      "title": "Es ist entschieden",
+      "text":  "Nun ist es beschlossen. Ich werde Baronin von Innstetten werden. Er ist ein ehrenwerter Mann — das sagen alle, und ich sage es auch. Aber je öfter ich es sage, desto mehr merke ich, dass ich es mir selbst einreden will. Vater hat die Pfeife ausgemacht. Mutter hat die Hände gefaltet. Ich habe ja gesagt."
+    },
+
+    {
+      "flag":  "arrived_kessin",
+      "order": 70,
+      "date":  "Kessin, die erste Nacht",
+      "title": "Kessin",
+      "text":  "Das Haus ist groß. Die Zimmer sind dunkel, obwohl die Lampen brennen. Im Flur hängt eine rote Seidenampel, und auf dem Boden liegt ein ausgestopftes Krokodil, das ich heute Nacht nicht ansehen will. Innstetten sagt, das Haus habe \"seine Geschichte\". Er lächelt dabei. Rollo hat sich an mein Bett gelegt. Ich bin dankbar dafür."
+    },
+
+    {
+      "flag":  "examined_chinese",
+      "order": 80,
+      "date":  "Kessin",
+      "title": "Das Bild des Chinesen",
+      "text":  "Es gibt ein Bild im Flur — ein Chinese, der hier gestorben sein soll. Innstetten kennt die Geschichte und erzählt sie gerne. Ich habe gemerkt, dass er sie benutzt: als Werkzeug, um mich im Haus zu halten, ruhig und gefügig. Das macht die Geschichte nicht weniger unheimlich. Es macht sie nur unheimlicher auf eine neue Art."
+    },
+
+    {
+      "flag":  "spoke_gieshuebler",
+      "order": 90,
+      "date":  "Kessin",
+      "title": "Herr Gieshübler",
+      "text":  "Heute kam Herr Gieshübler zu Besuch — ein kleiner, runder Mann, der rot wird, wenn man ihn lobt. Er hat mir Datteln mitgebracht und gesagt, ich solle die Lebendigkeit bewahren. Ich glaube, er ist der einzige Mensch in Kessin, der mich ohne Hintergedanken ansieht. Das ist kein kleines Geschenk."
+    },
+
+    {
+      "flag":  "spoke_johanna",
+      "order": 100,
+      "date":  "Kessin",
+      "title": "Johanna",
+      "text":  "Johanna beobachtet mich. Das ist ihre Aufgabe, sagt sie — Ordnung im Haus. Aber es ist mehr als das. Ihre Augen zählen alles: wie lange ich am Fenster stehe, wohin ich gehe, mit wem ich spreche. Ich habe ihr gesagt, dass ich es bemerke. Sie hat gelächelt, ohne dass das Lächeln die Augen erreichte."
+    },
+
+    {
+      "flag":  "spoke_crampas",
+      "order": 110,
+      "date":  "Kessin, Oktober",
+      "title": "Major von Crampas",
+      "text":  "Major von Crampas ist Innstettens Gegenteil: er lacht, er redet, er sieht einen an, als wäre man interessant. Das ist wohltuend — und gleichzeitig beunruhigend. Er hat gesagt, Kessin habe Mauern, die man nicht sieht. Ich glaube, er hat recht. Ich glaube auch, dass er selbst eine davon ist."
+    },
+
+    {
+      "flag":  "sprach_innstetten_kessin",
+      "order": 120,
+      "date":  "Kessin",
+      "title": "Innstetten, am Abend",
+      "text":  "Ich habe Innstetten gefragt, ob er heute Abend Zeit für mich habe. Er hat seine Akten nicht weggelegt. \"Möglicherweise\", hat er gesagt, \"die Arbeit muss erst fertig sein.\" Ich habe gewartet. Er ist nicht gekommen. Das Wort möglicherweise hallt noch in mir nach."
+    },
+
+    {
+      "flag":  "examined_schlitten",
+      "order": 130,
+      "date":  "Kessin, November",
+      "title": "Der Schlitten",
+      "text":  "Der Schlitten. Ich weiß, wohin die Fahrten führen. Ich weiß, dass Kruse es weiß. Ich weiß, dass Major von Crampas es weiß. Vielleicht weiß es auch Innstetten — und schaut weg, weil er keine Zeit hat hinzusehen. Der Weg durch die Dünen ist dunkel und weit. Ich schreibe das auf und zünde die Kerze nicht an."
+    },
+
+    {
+      "flag":  "spoke_crampas_danger",
+      "order": 140,
+      "date":  "Kessin, Winter",
+      "title": "Zu weit",
+      "text":  "Es ist zu weit gegangen. Ich weiß es. Ich habe es gewusst, bevor es geschah — und es trotzdem geschehen lassen. Nicht weil ich es wollte, sondern weil ich so müde war, mich dagegen zu stemmen. Mutter würde sagen, ich habe meine Pflicht vergessen. Vater würde schweigen. Rollo hat heute Nacht geweint."
+    },
+
+    {
+      "flag":  "found_letters",
+      "order": 150,
+      "date":  "Berlin",
+      "title": "Die Briefe",
+      "text":  "Die Briefe lagen noch im Geheimfach. Ich hatte vergessen — oder mich bemüht, es zu vergessen. Nun liegen sie in Innstettens Hand. Alles, was ich war und was ich getan habe, passt auf diese paar Blätter. Mehr bin ich nicht gewesen. Weniger auch nicht. Das ist das Schlimmste."
+    },
+
+    {
+      "flag":  "spoke_annie",
+      "order": 160,
+      "date":  "Berlin",
+      "title": "Annie",
+      "text":  "Annie steht kerzengerade. Ihre Haltung ist die ihres Vaters. Sie hat gesagt: \"Papa hat gesagt, ich soll höflich zu dir sein.\" Höflich. Ich habe das Wort auf mich fallen lassen wie etwas sehr Schweres. Ich wollte sie umarmen. Sie hat sich nicht bewegt. Das ist meine eigentliche Strafe — nicht das Duell, nicht die Gesellschaft. Das hier."
+    },
+
+    {
+      "flag":  "spoke_wuellerdorf",
+      "order": 170,
+      "date":  "Berlin",
+      "title": "Wüllersdorf",
+      "text":  "Wüllersdorf sagt, das Duell sei zwecklos, aber notwendig — weil die Gesellschaft ihr Opfer brauche. Er billigt es nicht; er versteht es nur. Er sagt, wir alle seien in demselben Spiel gefangen. Ich frage mich, warum niemand aussteigt. Niemand antwortet."
+    },
+
+    {
+      "flag":  "spoke_dr_rummschuettel",
+      "order": 180,
+      "date":  "Bad Ems, Kurgarten",
+      "title": "Der Arzt",
+      "text":  "Dr. Rummschüttel hat mich untersucht und seinen Koffer zugeklappt. Ruhe, frische Luft, wenig Aufregung — das ist sein Rezept. Dann hat er mich lange angesehen: \"Was Sie brauchen, kann ich nicht verschreiben. Aber das wissen Sie selbst.\" Ich habe genickt. Es ist das erste Mal seit Langem, dass jemand die Wahrheit sagt."
+    },
+
+    {
+      "flag":  "spoke_roswitha",
+      "order": 190,
+      "date":  "Bad Ems",
+      "title": "Roswitha",
+      "text":  "Roswitha hat meine Hand genommen und gesagt: \"Ich frage nicht nach dem Warum und Wieso. Ich bin einfach da.\" Das ist mehr als ich verdiene. Das weiß ich. Sie weiß es auch — und sagt es trotzdem nicht. Stattdessen hält sie meine Hand."
+    },
+
+    {
+      "flag":  "hat_trostbrief",
+      "order": 200,
+      "date":  "Bad Ems",
+      "title": "Der Brief",
+      "text":  "Ich halte Roswithas Brief in der Hand. Die Tinte ist an einer Stelle verwischt — von einer Träne, glaube ich, und zwar ihrer, nicht meiner. \"Es ist mir egal, was die Leute sagen\", schreibt sie. Ich lege den Brief weg. Dann nehme ich ihn wieder heraus."
+    },
+
+    {
+      "flag":  "spoke_zwicker",
+      "order": 210,
+      "date":  "Bad Ems, Promenade",
+      "title": "Frau Zwicker",
+      "text":  "Frau Zwicker lächelt mit dem Mund und beobachtet mit den Augen. Ich habe sie gefragt, ob mein Schicksal sie amüsiere. Sie hat gezögert — das erste echte Gefühl in diesem Gespräch. Dann hat sie zugegeben, dass Interesse und Amüsement kleiner unterschieden sind, als sie sein sollten. Das war ehrlich. Für Frau Zwicker sehr."
+    }
+
+  ]
+}

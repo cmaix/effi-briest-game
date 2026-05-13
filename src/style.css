@@ -1,0 +1,795 @@
+/* ── Reset & Body ────────────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background:      #1a1a2e;
+  display:         flex;
+  justify-content: center;
+  align-items:     center;
+  min-height:      100vh;
+  font-family:     'Georgia', serif;
+  overflow:        hidden;
+}
+
+/* ── Spielcontainer (umschließt Canvas + alle UI-Overlays) ──────────────── */
+#game-container {
+  position: relative;
+  width:    800px;
+  height:   600px;
+}
+
+#game-canvas canvas { display: block; }
+
+
+/* ── Statusbalken-Panel ─────────────────────────────────────────────────── */
+#ui-status {
+  position:   absolute;
+  top:        10px;
+  right:      10px;
+  width:      220px;
+  background: rgba(0, 0, 0, 0.78);
+  border:     1px solid rgba(180, 150, 80, 0.45);
+  border-radius: 6px;
+  padding:    10px 14px;
+  color:      #e8d5a3;
+  z-index:    10;
+}
+
+#ui-status h2 {
+  font-size:      10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color:          #c4a25a;
+  margin-bottom:  10px;
+  text-align:     center;
+  border-bottom:  1px solid rgba(180, 150, 80, 0.3);
+  padding-bottom: 6px;
+}
+
+.status-item { margin-bottom: 9px; }
+.status-item:last-child { margin-bottom: 0; }
+
+.status-header {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  margin-bottom:   3px;
+}
+
+.status-label { font-size: 10px; color: #c8b888; }
+.status-value { font-size: 10px; font-weight: bold; color: #fff; min-width: 22px; text-align: right; }
+
+.bar-bg {
+  width:         100%;
+  height:        7px;
+  background:    rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow:      hidden;
+}
+
+.bar-fill {
+  height:        100%;
+  border-radius: 4px;
+  transition:    width 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Farbverläufe der drei Statusbalken */
+.bar-angst   { background: linear-gradient(90deg, #7b1515, #e53935); }
+.bar-ansehen { background: linear-gradient(90deg, #0d3b7a, #1976d2); }
+.bar-freude  { background: linear-gradient(90deg, #145c20, #43a047); }
+
+
+/* ── Interaktions-Hinweis ───────────────────────────────────────────────── */
+#ui-interaction-hint {
+  position:  absolute;
+  bottom:    88px;
+  left:      50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.72);
+  border:    1px solid rgba(255,255,255,0.28);
+  border-radius: 5px;
+  padding:   6px 16px;
+  color:     #f0e6cc;
+  font-size: 13px;
+  z-index:   10;
+  white-space: nowrap;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1.0; }
+  50%       { opacity: 0.45; }
+}
+
+
+/* ── Dialog-Box ─────────────────────────────────────────────────────────── */
+#ui-dialog {
+  position: absolute;
+  bottom:   0;
+  left:     0;
+  right:    0;
+  padding:  0 12px 12px;
+  z-index:  20;
+}
+
+#dialog-box {
+  background:    rgba(8, 6, 3, 0.94);
+  border:        2px solid #8b6914;
+  border-radius: 8px;
+  padding:       16px 20px;
+}
+
+#dialog-header { margin-bottom: 6px; }
+
+#dialog-speaker {
+  font-size:      12px;
+  font-weight:    bold;
+  color:          #c4a25a;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+#dialog-text {
+  font-size:   14px;
+  line-height: 1.65;
+  color:       #f0e6cc;
+  margin:      8px 0 14px;
+  min-height:  38px;
+}
+
+#dialog-choices {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+}
+
+.dialog-choice-btn {
+  background:    rgba(139, 105, 20, 0.18);
+  border:        1px solid rgba(139, 105, 20, 0.5);
+  border-radius: 4px;
+  color:         #e8d5a3;
+  padding:       8px 14px;
+  font-family:   'Georgia', serif;
+  font-size:     13px;
+  cursor:        pointer;
+  text-align:    left;
+  transition:    background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.dialog-choice-btn:hover {
+  background:   rgba(139, 105, 20, 0.42);
+  border-color: rgba(196, 162, 90, 0.85);
+  color:        #fff;
+}
+
+/* ── Vignette (Angst-getriebene Randabdunklung) ─────────────────────────── */
+#vignette {
+  position:       absolute;
+  inset:          0;
+  pointer-events: none;
+  z-index:        8;
+  opacity:        0;
+  background:     radial-gradient(ellipse at center, transparent 28%, rgba(0,0,0,0.92) 100%);
+  transition:     opacity 1.8s ease;
+}
+
+/* ── Inventar-Leiste ────────────────────────────────────────────────────── */
+#ui-inventory {
+  position:   absolute;
+  bottom:     10px;
+  left:       10px;
+  background: rgba(0,0,0,0.75);
+  border:     1px solid rgba(180,150,80,0.45);
+  border-radius: 6px;
+  padding:    8px 12px;
+  z-index:    10;
+  max-width:  340px;
+}
+
+.inv-label {
+  display:        block;
+  font-size:      9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color:          #c4a25a;
+  margin-bottom:  6px;
+}
+
+#ui-inventory-items {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       5px;
+}
+
+.inv-chip {
+  background:    rgba(139,105,20,0.25);
+  border:        1px solid rgba(196,162,90,0.6);
+  border-radius: 3px;
+  color:         #e8d5a3;
+  font-family:   'Georgia', serif;
+  font-size:     11px;
+  padding:       3px 8px;
+  white-space:   nowrap;
+}
+
+/* ── Weltübergang-Statistik ─────────────────────────────────────────────── */
+#ui-worldstats {
+  position:        absolute;
+  inset:           0;
+  background:      rgba(0, 0, 0, 0.82);
+  z-index:         28;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+}
+
+#wstat-inner {
+  background:    rgba(10, 8, 4, 0.97);
+  border:        1px solid rgba(180, 150, 80, 0.45);
+  border-radius: 8px;
+  padding:       24px 32px 20px;
+  width:         420px;
+  max-height:    520px;
+  overflow-y:    auto;
+}
+
+#wstat-header {
+  font-size:      11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color:          #c4a25a;
+  text-align:     center;
+  margin-bottom:  16px;
+  padding-bottom: 10px;
+  border-bottom:  1px solid rgba(180, 150, 80, 0.3);
+}
+
+.wstat-section { margin-bottom: 16px; }
+
+.wstat-label {
+  font-size:      10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color:          #7a6030;
+  margin-bottom:  7px;
+}
+
+.wstat-tasks { margin-bottom: 6px; }
+
+.wstat-task {
+  font-size:   11px;
+  color:       #7a6840;
+  line-height: 1.7;
+}
+.wstat-task.done { color: #7ab87a; }
+
+.wstat-summary {
+  font-size:  10px;
+  color:      #5a4820;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.wstat-bars { display: flex; flex-direction: column; gap: 7px; }
+
+.wstat-bar-row {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  font-size:   10px;
+  color:       #a09070;
+}
+.wstat-bar-row span:first-child { width: 52px; }
+.wstat-bar-row span:last-child  { width: 22px; text-align: right; color: #e8d5a3; }
+
+.wstat-bar-bg {
+  flex:          1;
+  height:        6px;
+  background:    rgba(255,255,255,0.08);
+  border-radius: 3px;
+  overflow:      hidden;
+}
+.wstat-bar-fill {
+  height:        100%;
+  border-radius: 3px;
+  transition:    width 0.5s ease;
+}
+
+.wstat-inv {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       5px;
+}
+
+#wstat-continue {
+  display:       block;
+  width:         100%;
+  margin-top:    18px;
+  background:    rgba(139, 105, 20, 0.18);
+  border:        1px solid rgba(139, 105, 20, 0.5);
+  border-radius: 4px;
+  color:         #c4a25a;
+  font-family:   'Georgia', serif;
+  font-size:     13px;
+  padding:       9px;
+  cursor:        pointer;
+  transition:    background 0.18s, color 0.18s;
+}
+#wstat-continue:hover {
+  background: rgba(139, 105, 20, 0.38);
+  color:      #fff;
+}
+
+
+/* ── Fontane-Zitat-Overlay (oben mittig, auto-dismiss) ─────────────────── */
+#ui-quote {
+  position:      absolute;
+  top:           18px;
+  left:          50%;
+  transform:     translateX(-50%);
+  max-width:     460px;
+  width:         max-content;
+  background:    rgba(8, 5, 2, 0.88);
+  border:        1px solid rgba(180, 150, 80, 0.4);
+  border-radius: 5px;
+  padding:       12px 20px 10px;
+  z-index:       25;
+  text-align:    center;
+  animation:     quoteIn 0.6s ease forwards;
+  pointer-events: none;
+}
+
+#ui-quote.quote-fade-out {
+  animation: quoteOut 0.9s ease forwards;
+}
+
+#quote-text {
+  font-family: 'Georgia', serif;
+  font-size:   13px;
+  font-style:  italic;
+  color:       #e8d5a3;
+  line-height: 1.7;
+  margin:      0 0 5px;
+}
+
+#quote-source {
+  font-family:    'Georgia', serif;
+  font-size:      10px;
+  color:          #7a6030;
+  letter-spacing: 0.5px;
+}
+
+@keyframes quoteIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0);    }
+}
+
+@keyframes quoteOut {
+  from { opacity: 1; transform: translateX(-50%) translateY(0);    }
+  to   { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+}
+
+
+/* ── Aufgaben-Panel (oben links) ────────────────────────────────────────── */
+#ui-quests {
+  position:      absolute;
+  top:           10px;
+  left:          10px;
+  width:         210px;
+  background:    rgba(0, 0, 0, 0.78);
+  border:        1px solid rgba(180, 150, 80, 0.45);
+  border-radius: 6px;
+  padding:       10px 14px;
+  color:         #e8d5a3;
+  z-index:       10;
+}
+
+#ui-quests h2 {
+  font-size:      10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color:          #c4a25a;
+  margin-bottom:  8px;
+  text-align:     center;
+  border-bottom:  1px solid rgba(180, 150, 80, 0.3);
+  padding-bottom: 6px;
+}
+
+.quest-item {
+  margin-bottom: 10px;
+}
+.quest-item:last-of-type { margin-bottom: 6px; }
+
+.quest-title {
+  font-size:     11px;
+  font-weight:   bold;
+  color:         #e8d5a3;
+  margin-bottom: 2px;
+}
+.quest-item.quest-complete .quest-title {
+  color: #7ab87a;
+}
+
+.quest-subtitle {
+  font-size:     9px;
+  color:         #9a8860;
+  font-style:    italic;
+  margin-bottom: 5px;
+}
+
+.quest-task {
+  font-size:   10px;
+  color:       #a09070;
+  line-height: 1.6;
+  padding-left: 2px;
+}
+.quest-task.done {
+  color:           #7ab87a;
+  text-decoration: line-through;
+  text-decoration-color: rgba(122, 184, 122, 0.5);
+}
+
+.quest-diary-hint {
+  font-size:      9px;
+  letter-spacing: 0.8px;
+  color:          #706050;
+  text-align:     center;
+  margin-top:     8px;
+  padding-top:    6px;
+  border-top:     1px solid rgba(180, 150, 80, 0.2);
+  cursor:         default;
+}
+
+
+/* ── Tagebuch-Overlay ───────────────────────────────────────────────────── */
+#ui-diary {
+  position:   absolute;
+  inset:      0;
+  background: rgba(18, 12, 4, 0.97);
+  z-index:    30;
+  display:    flex;
+  flex-direction: column;
+  overflow:   hidden;
+}
+
+#diary-header {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  padding:         14px 24px 10px;
+  border-bottom:   1px solid rgba(180, 150, 80, 0.35);
+  flex-shrink:     0;
+}
+
+#diary-title {
+  font-size:      18px;
+  font-family:    'Georgia', serif;
+  font-weight:    normal;
+  color:          #c4a25a;
+  letter-spacing: 2px;
+  margin:         0;
+}
+
+#diary-close {
+  background:    rgba(139, 105, 20, 0.18);
+  border:        1px solid rgba(139, 105, 20, 0.5);
+  border-radius: 4px;
+  color:         #a08040;
+  font-family:   'Georgia', serif;
+  font-size:     11px;
+  padding:       5px 12px;
+  cursor:        pointer;
+  transition:    background 0.18s, color 0.18s;
+}
+#diary-close:hover {
+  background: rgba(139, 105, 20, 0.38);
+  color:      #e8d5a3;
+}
+
+#diary-content {
+  flex:       1;
+  overflow-y: auto;
+  padding:    20px 40px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180,150,80,0.3) transparent;
+}
+#diary-content::-webkit-scrollbar { width: 5px; }
+#diary-content::-webkit-scrollbar-track { background: transparent; }
+#diary-content::-webkit-scrollbar-thumb {
+  background:    rgba(180,150,80,0.3);
+  border-radius: 3px;
+}
+
+.diary-entry {
+  max-width:     560px;
+  margin:        0 auto;
+  padding:       18px 0;
+}
+
+.diary-entry--new .diary-entry-title::after {
+  content:       ' ·';
+  color:         #c4a25a;
+  font-size:     14px;
+}
+
+.diary-meta { margin-bottom: 4px; }
+
+.diary-date {
+  font-size:      10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color:          #7a6840;
+}
+
+.diary-entry-title {
+  font-size:     15px;
+  font-weight:   bold;
+  color:         #c4a25a;
+  margin-bottom: 8px;
+  font-family:   'Georgia', serif;
+}
+
+.diary-text {
+  font-size:   13px;
+  line-height: 1.85;
+  color:       #d8cba8;
+  font-family: 'Georgia', serif;
+  font-style:  italic;
+  margin:      0;
+}
+
+.diary-divider {
+  width:      60px;
+  height:     1px;
+  background: rgba(180, 150, 80, 0.25);
+  margin:     0 auto;
+}
+
+.diary-empty {
+  text-align:  center;
+  color:       #5a4a30;
+  font-family: 'Georgia', serif;
+  font-style:  italic;
+  font-size:   13px;
+  margin-top:  60px;
+}
+
+
+/* ── Brief-/Zeitungs-Zwischenszene ──────────────────────────────────────── */
+#ui-transition {
+  position:   absolute;
+  inset:      0;
+  background: rgba(8, 5, 2, 0.92);
+  display:    flex;
+  align-items: center;
+  justify-content: center;
+  z-index:    80;
+  animation:  transitionIn 0.5s ease both;
+}
+
+#ui-transition.transition-fade-out {
+  animation: transitionOut 0.6s ease forwards;
+}
+
+@keyframes transitionIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes transitionOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+#transition-inner {
+  width:      640px;
+  max-height: 560px;
+  overflow-y: auto;
+  background: #f5edd8;
+  border:     2px solid #b8956a;
+  border-radius: 4px;
+  padding:    36px 44px;
+  color:      #2a1f12;
+  font-family: 'Georgia', serif;
+  box-shadow: 0 0 60px rgba(0,0,0,0.85), inset 0 0 30px rgba(180,140,80,0.08);
+  scrollbar-width: thin;
+}
+
+.transition-badge {
+  display:        inline-block;
+  font-size:      10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding:        3px 10px;
+  border-radius:  3px;
+  margin-bottom:  14px;
+  font-family:    'Georgia', serif;
+}
+
+.transition-badge--brief   { background: #d4a853; color: #1a1208; }
+.transition-badge--zeitung { background: #3a3a3a; color: #e8e0cc; }
+
+.transition-meta {
+  display:        flex;
+  justify-content: space-between;
+  font-size:      11px;
+  color:          #6a5030;
+  margin-bottom:  6px;
+  font-style:     italic;
+}
+
+.transition-date { text-align: right; }
+
+.transition-title {
+  font-size:      19px;
+  font-weight:    normal;
+  color:          #2a1f12;
+  margin-bottom:  10px;
+  letter-spacing: 0.5px;
+}
+
+.transition-rule {
+  height:     1px;
+  background: linear-gradient(to right, transparent, #b8956a, transparent);
+  margin:     12px 0 20px;
+}
+
+.transition-body p {
+  font-size:      13px;
+  line-height:    1.85;
+  color:          #2e2010;
+  margin-bottom:  10px;
+  text-align:     justify;
+}
+
+.transition-body p:empty { margin-bottom: 6px; }
+
+.transition-quote {
+  margin:         20px 0 18px;
+  padding:        12px 18px;
+  border-left:    3px solid #c4a25a;
+  background:     rgba(180, 140, 80, 0.08);
+  font-style:     italic;
+  font-size:      12px;
+  color:          #5a3e1a;
+}
+
+.transition-quote cite {
+  display:    block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size:  10px;
+  color:      #8a6a3a;
+  letter-spacing: 0.5px;
+}
+
+.transition-continue {
+  display:        block;
+  margin:         18px auto 0;
+  padding:        8px 28px;
+  background:     transparent;
+  border:         1px solid #c4a25a;
+  border-radius:  3px;
+  color:          #c4a25a;
+  font-family:    'Georgia', serif;
+  font-size:      13px;
+  cursor:         pointer;
+  letter-spacing: 1px;
+  transition:     background 0.2s, color 0.2s;
+}
+
+.transition-continue:hover {
+  background: #c4a25a;
+  color:      #1a1208;
+}
+
+
+/* ── Touch Controls ─────────────────────────────────────────────────────── */
+#touch-controls {
+  position:   fixed;
+  inset:      0;
+  pointer-events: none;
+  z-index:    100;
+  transition: opacity 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#touch-controls.tc-hidden { display: none; }
+
+/* D-Pad (unten links) */
+#tc-dpad {
+  position:        absolute;
+  bottom:          24px;
+  left:            24px;
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  gap:             4px;
+  pointer-events:  all;
+}
+.tc-row-mid {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+}
+.tc-center {
+  width:  56px;
+  height: 56px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 6px;
+}
+.tc-btn {
+  width:           56px;
+  height:          56px;
+  background:      rgba(10, 8, 4, 0.70);
+  border:          2px solid rgba(200, 165, 80, 0.55);
+  border-radius:   10px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       22px;
+  color:           #d4b060;
+  cursor:          pointer;
+  touch-action:    none;
+  transition:      background 0.1s, border-color 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tc-btn:active {
+  background:    rgba(180, 140, 40, 0.40);
+  border-color:  #f0d060;
+}
+
+/* Aktionstasten (unten rechts) */
+#tc-actions {
+  position:       absolute;
+  bottom:         24px;
+  right:          24px;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            10px;
+  pointer-events: all;
+}
+.tc-action-btn {
+  width:           68px;
+  height:          68px;
+  border-radius:   50%;
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  font-family:     'Georgia', serif;
+  cursor:          pointer;
+  touch-action:    none;
+  transition:      background 0.1s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tc-action-btn span {
+  font-size:   9px;
+  margin-top:  2px;
+  letter-spacing: 0.5px;
+  opacity:     0.75;
+}
+.tc-e {
+  background: rgba(180, 120, 20, 0.75);
+  border:     2px solid #f0d060;
+  font-size:  24px;
+  font-weight: bold;
+  color:      #f0d060;
+}
+.tc-t {
+  background: rgba(40, 60, 90, 0.75);
+  border:     2px solid #6090c0;
+  font-size:  20px;
+  color:      #90c0f0;
+  width:      52px;
+  height:     52px;
+}
+.tc-action-btn.pressed,
+.tc-action-btn:active {
+  transform: scale(0.9);
+  filter:    brightness(1.3);
+}
+
+/* Utility ──────────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
