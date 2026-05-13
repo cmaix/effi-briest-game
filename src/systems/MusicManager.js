@@ -29,6 +29,19 @@ export class MusicManager {
     // Tonleiter-Frequenzen, Muster und Parameter pro Welt
     this._themes = {
 
+      // ── Titelbildschirm: D-Dur Salonwalzer, Wilhelminische Ära 1890er ────
+      title: {
+        scale:    [293.66, 369.99, 440.00, 493.88, 587.33], // D F# A B D5
+        padHz:    36.71,   // D1 — warmer Bassdron
+        bpm:      88,
+        wave:     'triangle',
+        gainBase: 0.082,
+        filt:     1900,
+        pat: [ 2,-1, 4,-1, 3,-1, 2,-1,  1,-1, 3,-1, 1,-1, 0,-1,
+               2,-1, 4,-1, 2,-1,-1,-1,  3,-1, 2,-1, 1,-1, 0,-1,
+               4,-1, 3,-1, 2,-1, 1,-1,  0,-1, 2,-1, 1,-1,-1,-1 ],
+      },
+
       // ── Hohen-Cremmen: C-Dur-Pentatonik, heiter, pastoral ───────────────
       cremmen: {
         scale:    [261.63, 329.63, 392.00, 440.00, 523.25], // C E G A C5

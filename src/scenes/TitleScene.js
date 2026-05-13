@@ -4,216 +4,231 @@ export class TitleScene extends Phaser.Scene {
     this.selectedDifficulty = 'mittel';
     this.difficultyButtons = [];
     this.difficultyDescText = null;
-    this.startButton = null;
-    this.startButtonBg = null;
+    this._startBtnG = null;
+    this._startBtnText = null;
   }
 
   create() {
-    const W = 800;
-    const H = 600;
+    const W = 800, H = 600;
 
-    // ── Background ───────────────────────────────────────────────────────────
-    this.add.rectangle(W / 2, H / 2, W, H, 0x0d0b14);
+    // Status-Panel auf dem Titelbildschirm ausblenden
+    document.getElementById('ui-status').classList.add('hidden');
 
-    // ── Pixel Starfield (deterministic, no Math.random) ──────────────────────
-    for (let i = 0; i < 60; i++) {
+    // Titelmusik starten (Salonwalzer, Epoche 1890er)
+    window.musicManager?.setTheme('title');
+
+    // ── Hintergrund ──────────────────────────────────────────────────────────
+    this.add.rectangle(W / 2, H / 2, W, H, 0x0e0b07);
+
+    // Warme Kerzenlicht-Atmosphäre (Punkte in Ambertönen, deterministisch)
+    for (let i = 0; i < 55; i++) {
       const sx = (i * 137 + 50) % W;
       const sy = (i * 97 + 30) % H;
-      this.add.rectangle(sx, sy, 1, 1, 0xffffff);
+      const r = this.add.rectangle(sx, sy, i % 9 === 0 ? 2 : 1, i % 9 === 0 ? 2 : 1, 0xd4a860);
+      r.setAlpha(0.12 + (i % 5) * 0.04);
     }
 
-    // ── Vertical border lines ────────────────────────────────────────────────
-    this.add.rectangle(20, H / 2, 2, H, 0xf0d060);
-    this.add.rectangle(780, H / 2, 2, H, 0xf0d060);
+    // ── Ornamentaler Doppelrahmen ─────────────────────────────────────────────
+    const frame = this.add.graphics();
+    frame.lineStyle(2, 0xc49030, 0.85);
+    frame.strokeRect(12, 12, W - 24, H - 24);
+    frame.lineStyle(1, 0x7a5c20, 0.45);
+    frame.strokeRect(19, 19, W - 38, H - 38);
 
-    // ── Corner decorations (4×4 pixel L-shapes, inset 15px) ─────────────────
-    this._drawCornerL(15, 15, 'tl');
-    this._drawCornerL(W - 15, 15, 'tr');
-    this._drawCornerL(15, H - 15, 'bl');
-    this._drawCornerL(W - 15, H - 15, 'br');
+    [
+      [12, 12], [W - 12, 12], [12, H - 12], [W - 12, H - 12],
+    ].forEach(([cx, cy]) => this._drawCornerOrnament(frame, cx, cy));
 
-    // ── Pixel Effi sprite (left of title) ────────────────────────────────────
-    // head: 4×4 at (340, 68), body: 6×8 at (339, 72)
-    this.add.rectangle(340 + 2, 68 + 2, 4, 4, 0xf0d060);   // head (centered)
-    this.add.rectangle(339 + 3, 72 + 4, 6, 8, 0xf0d060);   // body (centered)
+    // ── Titel ─────────────────────────────────────────────────────────────────
+    this._drawDivider(64);
 
-    // ── Title ────────────────────────────────────────────────────────────────
-    this.add.text(400, 90, 'EFFI BRIEST', {
-      fontSize: '52px',
-      fontFamily: 'monospace',
-      color: '#f0d060',
+    this.add.text(W / 2, 98, 'EFFI BRIEST', {
+      fontSize: '54px',
+      fontFamily: 'Georgia, "Times New Roman", serif',
+      color: '#e8d080',
+      stroke: '#261604',
+      strokeThickness: 3,
     }).setOrigin(0.5);
 
-    // ── Subtitle ─────────────────────────────────────────────────────────────
-    this.add.text(400, 140, 'Ein literarisches Rollenspiel · Theodor Fontane 1894', {
-      fontSize: '14px',
-      fontFamily: 'monospace',
-      color: '#d4c49a',
+    this.add.text(W / 2, 150, 'Ein literarisches Rollenspiel  ·  Theodor Fontane  ·  1894', {
+      fontSize: '13px',
+      fontFamily: 'Georgia, serif',
+      fontStyle: 'italic',
+      color: '#9a7e48',
     }).setOrigin(0.5);
 
-    // ── Decorative separator line ─────────────────────────────────────────────
-    this.add.rectangle(400, 162, 500, 1, 0xf0d060);
+    this._drawDivider(168);
 
-    // ── Controls box ─────────────────────────────────────────────────────────
-    const boxX = 400;
-    const boxY = 235;
-    const boxW = 560;
-    const boxH = 100;
-    const controlsBg = this.add.rectangle(boxX, boxY, boxW, boxH, 0x1a1530);
-    controlsBg.setAlpha(0.8);
+    // ── Steuerung (Pergament-Stil) ────────────────────────────────────────────
+    const boxG = this.add.graphics();
+    boxG.fillStyle(0x181208, 0.88);
+    boxG.fillRect(106, 184, 588, 100);
+    boxG.lineStyle(1, 0x6a5020, 0.65);
+    boxG.strokeRect(106, 184, 588, 100);
+    boxG.lineStyle(1, 0x382408, 0.35);
+    boxG.strokeRect(111, 189, 578, 90);
 
-    const controlLines = [
-      'WASD / ↑↓←→   Effi bewegen',
-      '[ E ]            Sprechen · Untersuchen · Eintreten',
-      '[ T ]            Tagebuch öffnen / schließen',
-      'Statusleisten  Angst · Ansehen · Lebensfreude',
+    const ctrls = [
+      ['WASD / ↑↓←→', 'Effi bewegen'],
+      ['[ E ]',         'Sprechen · Untersuchen · Eintreten'],
+      ['[ T ]',         'Tagebuch öffnen / schließen'],
+      ['Statusleisten', 'Angst · Ansehen · Lebensfreude'],
     ];
-    const lineStartY = 185 + 10;
-    controlLines.forEach((line, idx) => {
-      this.add.text(120, lineStartY + idx * 22, line, {
-        fontSize: '13px',
-        fontFamily: 'monospace',
-        color: '#c8b888',
+    ctrls.forEach(([key, desc], i) => {
+      this.add.text(126, 196 + i * 21, key, {
+        fontSize: '12px', fontFamily: 'monospace', color: '#c49030',
+      });
+      this.add.text(278, 196 + i * 21, desc, {
+        fontSize: '12px', fontFamily: 'Georgia, serif', color: '#c0a870',
       });
     });
 
-    // ── Difficulty label ──────────────────────────────────────────────────────
-    this.add.text(400, 310, 'SCHWIERIGKEITSGRAD', {
-      fontSize: '14px',
-      fontFamily: 'monospace',
-      color: '#f0d060',
+    // ── Schwierigkeitsgrad ────────────────────────────────────────────────────
+    this._drawDivider(293);
+
+    this.add.text(W / 2, 307, 'S C H W I E R I G K E I T S G R A D', {
+      fontSize: '11px',
+      fontFamily: 'Georgia, serif',
+      color: '#7a6030',
     }).setOrigin(0.5);
 
-    // ── Difficulty buttons ────────────────────────────────────────────────────
-    const difficulties = [
-      { key: 'leicht', label: 'Leicht', x: 185, baseColor: 0x2a6030 },
-      { key: 'mittel', label: 'Mittel', x: 400, baseColor: 0x4a4018 },
-      { key: 'schwer', label: 'Schwer', x: 615, baseColor: 0x5a1818 },
+    const diffs = [
+      { key: 'leicht', label: 'Leicht', x: 185, fill: 0x1a3818, stroke: 0x3e7238 },
+      { key: 'mittel', label: 'Mittel', x: 400, fill: 0x241c08, stroke: 0xc49030 },
+      { key: 'schwer', label: 'Schwer', x: 615, fill: 0x360e0e, stroke: 0x883828 },
     ];
 
     this.difficultyButtons = [];
+    diffs.forEach(diff => {
+      const sel = diff.key === this.selectedDifficulty;
+      const bg = this.add.graphics();
+      this._paintDiffBtn(bg, diff.x, 348, sel, diff);
 
-    difficulties.forEach((diff) => {
-      const isSelected = diff.key === this.selectedDifficulty;
-
-      const btnBg = this.add.rectangle(diff.x, 345, 160, 42, diff.baseColor);
-      btnBg.setStrokeStyle(2, isSelected ? 0xf0d060 : 0x806830);
-
-      const btnText = this.add.text(diff.x, 345, diff.label, {
-        fontSize: '15px',
-        fontFamily: 'monospace',
-        color: isSelected ? '#f0d060' : '#a09060',
+      const lbl = this.add.text(diff.x, 348, diff.label, {
+        fontSize: '14px',
+        fontFamily: 'Georgia, serif',
+        color: sel ? '#e8d080' : '#6a5028',
       }).setOrigin(0.5);
 
-      const hitArea = this.add.rectangle(diff.x, 345, 160, 42, 0x000000, 0);
-      hitArea.setInteractive({ useHandCursor: true });
+      const hit = this.add.rectangle(diff.x, 348, 160, 38, 0, 0).setInteractive({ useHandCursor: true });
+      hit.on('pointerover', () => { if (this.selectedDifficulty !== diff.key) lbl.setColor('#b09050'); });
+      hit.on('pointerout',  () => { if (this.selectedDifficulty !== diff.key) lbl.setColor('#6a5028'); });
+      hit.on('pointerdown', () => this._selectDifficulty(diff.key));
 
-      hitArea.on('pointerover', () => {
-        if (this.selectedDifficulty !== diff.key) {
-          btnBg.setFillStyle(Phaser.Display.Color.IntegerToColor(diff.baseColor).brighten(20).color);
-        }
-      });
-
-      hitArea.on('pointerout', () => {
-        if (this.selectedDifficulty !== diff.key) {
-          btnBg.setFillStyle(diff.baseColor);
-        }
-      });
-
-      hitArea.on('pointerdown', () => {
-        this._selectDifficulty(diff.key);
-      });
-
-      this.difficultyButtons.push({ key: diff.key, bg: btnBg, text: btnText, baseColor: diff.baseColor });
+      this.difficultyButtons.push({ ...diff, bg, lbl });
     });
 
-    // ── Difficulty description ────────────────────────────────────────────────
-    this.difficultyDescText = this.add.text(400, 398, this._getDifficultyDesc('mittel'), {
-      fontSize: '13px',
-      fontFamily: 'monospace',
-      fontStyle: 'italic',
-      color: '#d4c49a',
+    this.difficultyDescText = this.add.text(W / 2, 385, this._getDifficultyDesc('mittel'), {
+      fontSize: '12px', fontFamily: 'Georgia, serif', fontStyle: 'italic',
+      color: '#7a6030',
     }).setOrigin(0.5);
 
-    // ── Start button ──────────────────────────────────────────────────────────
-    this.startButtonBg = this.add.rectangle(400, 440, 260, 46, 0x3a2a08);
-    this.startButtonBg.setStrokeStyle(2, 0xf0d060);
+    // ── Start-Knopf ───────────────────────────────────────────────────────────
+    this._drawDivider(406);
 
-    this.startButton = this.add.text(400, 440, '▶  SPIEL STARTEN  ◀', {
-      fontSize: '17px',
-      fontFamily: 'monospace',
-      color: '#f0d060',
+    this._startBtnG = this.add.graphics();
+    this._paintStartBtn(false);
+
+    this._startBtnText = this.add.text(W / 2, 448, '▶   SPIEL STARTEN   ◀', {
+      fontSize: '16px', fontFamily: 'Georgia, serif', color: '#e8d080',
     }).setOrigin(0.5);
 
-    const startHit = this.add.rectangle(400, 440, 260, 46, 0x000000, 0);
-    startHit.setInteractive({ useHandCursor: true });
+    this.tweens.add({
+      targets: this._startBtnText, alpha: 0.65,
+      duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+    });
 
+    const startHit = this.add.rectangle(W / 2, 448, 278, 44, 0, 0).setInteractive({ useHandCursor: true });
     startHit.on('pointerover', () => {
-      this.startButtonBg.setFillStyle(0x5a4010);
+      this._startBtnG.clear(); this._paintStartBtn(true);
+      this.tweens.killTweensOf(this._startBtnText);
+      this._startBtnText.setAlpha(1);
     });
-
     startHit.on('pointerout', () => {
-      this.startButtonBg.setFillStyle(0x3a2a08);
+      this._startBtnG.clear(); this._paintStartBtn(false);
+      this.tweens.add({
+        targets: this._startBtnText, alpha: 0.65,
+        duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+      });
     });
+    startHit.on('pointerdown', () => this._startGame());
 
-    startHit.on('pointerdown', () => {
-      this._startGame();
-    });
+    this.input.keyboard.on('keydown-ENTER', () => this._startGame());
 
-    // ── Enter key ─────────────────────────────────────────────────────────────
-    this.input.keyboard.on('keydown-ENTER', () => {
-      this._startGame();
-    });
-
-    // ── Footer ────────────────────────────────────────────────────────────────
-    this.add.text(400, 545, 'Entwickelt für den Deutschleistungskurs · Fontane-Gymnasium', {
-      fontSize: '11px',
-      fontFamily: 'monospace',
-      color: '#706860',
-    }).setOrigin(0.5);
+    // ── Einblenden ────────────────────────────────────────────────────────────
+    this.cameras.main.fadeIn(900, 14, 11, 7);
   }
 
-  // ── Private helpers ─────────────────────────────────────────────────────────
+  // ── Hilfsmethoden ────────────────────────────────────────────────────────────
 
-  _drawCornerL(cx, cy, corner) {
-    const len = 12;
-    const t = 2;
-    const color = 0xf0d060;
+  _drawCornerOrnament(g, cx, cy) {
+    g.lineStyle(1, 0xc49030, 0.85);
+    g.lineBetween(cx - 13, cy, cx + 13, cy);
+    g.lineBetween(cx, cy - 13, cx, cy + 13);
+    g.fillStyle(0xc49030, 1);
+    g.fillTriangle(cx, cy - 7, cx - 5, cy, cx, cy + 7);
+    g.fillTriangle(cx, cy - 7, cx + 5, cy, cx, cy + 7);
+  }
 
-    // Determine directions based on corner
-    const dx = (corner === 'tl' || corner === 'bl') ? 1 : -1;
-    const dy = (corner === 'tl' || corner === 'tr') ? 1 : -1;
+  _drawDivider(y) {
+    const g = this.add.graphics();
+    g.lineStyle(1, 0x7a5c20, 0.5);
+    g.lineBetween(50, y, 352, y);
+    g.lineBetween(448, y, 750, y);
+    g.fillStyle(0xc49030, 0.9);
+    g.fillTriangle(400, y - 7, 391, y, 400, y + 7);
+    g.fillTriangle(400, y - 7, 409, y, 400, y + 7);
+    g.fillCircle(363, y, 2.5);
+    g.fillCircle(437, y, 2.5);
+  }
 
-    // Horizontal arm
-    this.add.rectangle(cx + dx * (len / 2 - t / 2), cy, len, t, color);
-    // Vertical arm (shares corner pixel, offset to avoid double-draw)
-    this.add.rectangle(cx, cy + dy * (len / 2 - t / 2), t, len, color);
+  _paintDiffBtn(g, cx, cy, selected, diff) {
+    g.fillStyle(diff.fill, 1);
+    g.fillRect(cx - 80, cy - 19, 160, 38);
+    g.lineStyle(selected ? 2 : 1, diff.stroke, selected ? 1 : 0.5);
+    g.strokeRect(cx - 80, cy - 19, 160, 38);
+    if (selected) {
+      g.lineStyle(1, diff.stroke, 0.3);
+      g.strokeRect(cx - 75, cy - 14, 150, 28);
+    }
+  }
+
+  _paintStartBtn(hovered) {
+    const cx = 400, cy = 448;
+    this._startBtnG.fillStyle(hovered ? 0x2c1e06 : 0x18120404, 1);
+    this._startBtnG.fillRect(cx - 139, cy - 22, 278, 44);
+    this._startBtnG.lineStyle(2, 0xc49030, hovered ? 1 : 0.72);
+    this._startBtnG.strokeRect(cx - 139, cy - 22, 278, 44);
+    this._startBtnG.lineStyle(1, 0x7a5c20, 0.32);
+    this._startBtnG.strokeRect(cx - 134, cy - 17, 268, 34);
   }
 
   _getDifficultyDesc(key) {
-    const descs = {
+    return {
       leicht: 'Statuswerte reagieren sanfter — ideal für den Einstieg',
-      mittel: 'Originalgetreu — so wie Fontane es beschrieb',
+      mittel: 'Die ausgewogene Erfahrung für alle Spieler',
       schwer: 'Jede Entscheidung wiegt schwer — für Kenner des Romans',
-    };
-    return descs[key] || '';
+    }[key] ?? '';
   }
 
   _selectDifficulty(key) {
     this.selectedDifficulty = key;
-
-    this.difficultyButtons.forEach((btn) => {
-      const selected = btn.key === key;
-      btn.bg.setFillStyle(btn.baseColor);
-      btn.bg.setStrokeStyle(2, selected ? 0xf0d060 : 0x806830);
-      btn.text.setColor(selected ? '#f0d060' : '#a09060');
+    this.difficultyButtons.forEach(btn => {
+      const sel = btn.key === key;
+      btn.bg.clear();
+      this._paintDiffBtn(btn.bg, btn.x, 348, sel, btn);
+      btn.lbl.setColor(sel ? '#e8d080' : '#6a5028');
     });
-
     this.difficultyDescText.setText(this._getDifficultyDesc(key));
   }
 
   _startGame() {
+    document.getElementById('ui-status').classList.remove('hidden');
     window.gameDifficulty = this.selectedDifficulty;
-    this.scene.start('HohenCremmenScene');
+    this.cameras.main.fadeOut(700, 14, 11, 7);
+    this.cameras.main.once(
+      Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE,
+      () => this.scene.start('HohenCremmenScene')
+    );
   }
 }
